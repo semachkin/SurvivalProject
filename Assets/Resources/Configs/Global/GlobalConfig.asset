@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d958763422609f24e97ec51158f61fdb, type: 3}
+  m_Name: GlobalConfig
+  m_EditorClassIdentifier: 
+  TestMode: 1
+  playerSettings:
+    _quality: 0
+    _language: ru
+    _screenMode: 3
+    screenWidth: 1152
+    screenHeight: 864
+    controls:
+      inventory: 105
+      craft: 101
+      run: 304
+      changeCameraMode: 102
+      jump: 32
+  cameraConfig:
+    constConfig:
+      maxRadius: 7
+      minRadius: 2
+      runZoom: -0.1
+      thirdCameraOffset: {x: 0.3, y: -0.38, z: 0}
+      zoomSpeed: 0.5
+      shakeForce: 0.2
+      shakeSideFactor: 0.5
+      shakeSpeed: 1.2
+    mouseSensitivity: 0.1
+    scrollSensitivity: 5
+    mouseInverse: 0
+    cameraShake: 0

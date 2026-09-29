@@ -1,0 +1,64 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/InterfaceStyles.uss?fileID=7433441132597879392&amp;guid=2e9d9069048fa2b409b3d6ac74241a03&amp;type=3#InterfaceStyles" />
+    <Style src="project://database/Assets/UI%20Toolkit/UnityStyles.uss?fileID=7433441132597879392&amp;guid=082e0d9368a09074ea47ef65f40a18cf&amp;type=3#UnityStyles" />
+    <ui:VisualElement name="Root" style="flex-grow: 1; display: flex; opacity: 1; color: rgb(0, 0, 0); -unity-text-align: upper-left; background-image: none; -unity-background-scale-mode: stretch-to-fill; visibility: visible; overflow: visible;">
+        <ui:VisualElement name="Background" style="flex-grow: 1; opacity: 1; color: rgb(0, 0, 0); -unity-text-align: upper-left; background-image: none; -unity-background-image-tint-color: rgba(0, 0, 0, 0.5); align-items: stretch; justify-content: flex-start; visibility: visible; display: flex; background-color: rgba(0, 0, 0, 0.45);">
+            <ui:Label tabindex="-1" text="Pause..." parse-escape-sequences="true" display-tooltip-when-elided="true" name="PauseText" class="gametext" style="-unity-text-align: upper-left; position: relative;" />
+            <ui:VisualElement name="Buttons" class="gametext" style="flex-grow: 1; background-image: none; align-items: center; position: absolute; align-self: flex-end; justify-content: center; height: 100%; flex-direction: column; visibility: visible; padding-right: 10px;">
+                <ui:Button text="Resume" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Resume" enable-rich-text="true" class="button escapemenu" />
+                <ui:Button text="Settings" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Settings" class="button escapemenu" />
+            </ui:VisualElement>
+            <ui:VisualElement name="SettingsFrame" tabindex="1" class="interfacecolor" style="flex-grow: 1; background-image: none; width: 80%; height: 80%; max-height: none; flex-direction: column-reverse; align-items: stretch; justify-content: flex-start; align-self: center; flex-wrap: nowrap; position: absolute; bottom: auto; top: 15%; opacity: 1; visibility: visible; display: flex; overflow: visible;">
+                <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 12%;">
+                    <ui:Button text="Back" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ApplyButton" class="gametext button" style="top: auto; position: relative; opacity: 1; bottom: auto; text-overflow: clip; overflow: hidden; justify-content: flex-start;" />
+                    <ui:Button text="Video" parse-escape-sequences="true" display-tooltip-when-elided="true" name="VideoButton" class="gametext button" style="top: auto; position: relative; opacity: 1; bottom: auto; text-overflow: clip; overflow: hidden; justify-content: flex-start;" />
+                    <ui:Button text="Controls" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ControlsButton" class="gametext button" style="top: auto; position: relative; opacity: 1; bottom: auto; text-overflow: clip; overflow: hidden; justify-content: flex-start;" />
+                    <ui:Button text="Camera" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CameraButton" class="gametext button" style="top: auto; position: relative; opacity: 1; bottom: auto; text-overflow: clip; overflow: hidden; justify-content: flex-start;" />
+                </ui:VisualElement>
+                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="ControlsView" style="height: 90%; flex-direction: column; align-items: center; display: none;">
+                    <ui:VisualElement name="inventoryButton" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: space-between; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Label tabindex="-1" text="Inventory" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyName" class="gametext" style="min-width: 50%; align-self: auto; -unity-text-align: middle-left; opacity: 1;" />
+                        <ui:Button text="a" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyButton" class="gametext button" style="min-width: 20%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="runButton" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: space-between; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Label tabindex="-1" text="Run" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyName" class="gametext" style="min-width: 50%; align-self: auto; -unity-text-align: middle-left; opacity: 1;" />
+                        <ui:Button text="a" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyButton" class="gametext button" style="min-width: 20%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="craftButton" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: space-between; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Label tabindex="-1" text="Craft" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyName" class="gametext" style="min-width: 50%; align-self: auto; -unity-text-align: middle-left; opacity: 1;" />
+                        <ui:Button text="a" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyButton" class="gametext button" style="min-width: 20%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="changeCameraModeButton" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: space-between; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Label tabindex="-1" text="Camera mode" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyName" class="gametext" style="min-width: 50%; align-self: auto; -unity-text-align: middle-left; opacity: 1;" />
+                        <ui:Button text="a" parse-escape-sequences="true" display-tooltip-when-elided="true" name="KeyButton" class="gametext button" style="min-width: 20%;" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="SettingsView" style="height: 90%; flex-direction: column; align-items: center; display: none;">
+                    <ui:VisualElement name="GraphicsLevel" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end;">
+                        <ui:DropdownField label="Graphics level" choices="Low,Hard" index="0" name="GraphicsLevelDropdown" class="gametext scrollOption" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Language" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end;">
+                        <ui:DropdownField label="Language" choices="English,Русский" index="0" name="LanguageDropdown" focusable="true" class="gametext scrollOption" style="width: auto;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Screen" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end;">
+                        <ui:DropdownField label="Screen" choices="Windowed,Fullscreen,Exclusive Fullscreen" index="0" name="ScreenDropdown" focusable="true" class="gametext scrollOption" style="width: auto;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Resolution" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end;">
+                        <ui:DropdownField label="Resolution" index="0" name="ResolutionDropdown" focusable="true" class="gametext scrollOption" style="width: auto;" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="CameraView" style="height: 90%; flex-direction: column; align-items: center; display: flex;">
+                    <ui:VisualElement name="CameraShake" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Toggle label="Camera shake" value="false" name="CameraShakeToggle" class="gametext scrollOption" style="align-self: center; align-items: stretch;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="MouseInverse" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Toggle label="Mouse inverse" value="false" name="MouseInverseToggle" class="gametext scrollOption" style="align-self: center; align-items: stretch;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="MouseSensitivity" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Slider label="Mouse sensitivity" high-value="0.8" show-input-field="false" name="MouseSensitivitySlider" low-value="0.01" class="scrollOption gametext" style="align-self: center;" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="root" class="label-with-mark" style="flex-grow: 1; justify-content: flex-start; align-items: stretch; flex-direction: row;">
+        <ui:VisualElement name="mark" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1087164816274819069&amp;guid=18087c8c904b7294f889673a944c4fd9&amp;type=3#arrow-right@2x&quot;); margin-right: 5px; translate: 0 -50%; top: 50%; min-width: 25px; max-width: 25px; min-height: 25px; max-height: 25px;" />
+        <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" name="selectedLabel" class="gametext" style="-unity-text-align: middle-left; background-color: rgba(0, 0, 0, 0); position: relative; display: flex; visibility: visible;" />
+    </ui:VisualElement>
+</ui:UXML>

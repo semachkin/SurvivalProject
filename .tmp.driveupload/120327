@@ -1,0 +1,766 @@
+Using pre-set license
+Built from '2022.3/staging' branch; Version is '2022.3.62f1 (4af31df58517) revision 4911901'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Core' Language: 'ru' Physical Memory: 8075 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 1
+
+COMMAND LINE ARGUMENTS:
+F:\UnityHub\2022.3.62f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker0
+-projectPath
+F:/UnityHub/projects/SurvivalProject
+-logFile
+Logs/AssetImportWorker0.log
+-srvPort
+62634
+Successfully changed project path to: F:/UnityHub/projects/SurvivalProject
+F:/UnityHub/projects/SurvivalProject
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [11048]  Target information:
+
+Player connection [11048]  * "[IP] 26.119.124.154 [Port] 0 [Flags] 2 [Guid] 472220300 [EditorId] 472220300 [Version] 1048832 [Id] WindowsEditor(7,Semachka) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11048]  * "[IP] 192.168.56.1 [Port] 0 [Flags] 2 [Guid] 472220300 [EditorId] 472220300 [Version] 1048832 [Id] WindowsEditor(7,Semachka) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11048]  * "[IP] 192.168.1.122 [Port] 0 [Flags] 2 [Guid] 472220300 [EditorId] 472220300 [Version] 1048832 [Id] WindowsEditor(7,Semachka) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11048] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [11048] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Refreshing native plugins compatible for Editor in 198.34 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2022.3.62f1 (4af31df58517)
+[Subsystems] Discovering subsystems at path F:/UnityHub/2022.3.62f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path F:/UnityHub/projects/SurvivalProject/Assets
+GfxDevice: creating device client; threaded=0; jobified=0
+d3d12: loaded!
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        Intel(R) UHD Graphics 620 (ID=0x5917)
+    Vendor:          Intel
+    VRAM:            4037 MB
+    App VRAM Budget: 3634 MB
+    Driver:          23.20.16.4958
+    Unified Memory Architecture
+    Cache Coherent UMA
+d3d12: Profiler is enabled, but stable power state is not. GPU timing errors are expected.
+0x00007ff785ab9dcd (Unity) StackWalker::GetCurrentCallstack
+0x00007ff785abeea9 (Unity) StackWalker::ShowCallstack
+0x00007ff786a7e1a1 (Unity) GetStacktrace
+0x00007ff78712ff7e (Unity) DebugStringToFile
+0x00007ff785ba1e51 (Unity) CreateD3D12GfxDevice
+0x00007ff7858e02f5 (Unity) CreateRealGfxDevice
+0x00007ff785bd206f (Unity) CreateClientGfxDevice
+0x00007ff7858e01e3 (Unity) CreateGfxDevice
+0x00007ff7858e2daf (Unity) InitializeGfxDevice
+0x00007ff7856407d8 (Unity) InitializeEngineGraphics
+0x00007ff78660d1ee (Unity) Application::InitializeProject
+0x00007ff786a88e55 (Unity) WinMain
+0x00007ff787e4b22e (Unity) __scrt_common_main_seh
+0x00007ffd273d7374 (KERNEL32) BaseThreadInitThunk
+0x00007ffd290dcc91 (ntdll) RtlUserThreadStart
+
+Initialize mono
+Mono path[0] = 'F:/UnityHub/2022.3.62f1/Editor/Data/Managed'
+Mono path[1] = 'F:/UnityHub/2022.3.62f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'F:/UnityHub/2022.3.62f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56580
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: F:/UnityHub/2022.3.62f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Register platform support module: F:/UnityHub/2022.3.62f1/Editor/Data/PlaybackEngines/MetroSupport/UnityEditor.UWP.Extensions.dll
+Registered in 0.007857 seconds.
+- Loaded All Assemblies, in  1.692 seconds
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.565 seconds
+Domain Reload Profiling: 2257ms
+	BeginReloadAssembly (1245ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (1ms)
+		CreateAndSetChildDomain (13ms)
+	RebuildCommonClasses (65ms)
+	RebuildNativeTypeToScriptingClass (24ms)
+	initialDomainReloadingComplete (96ms)
+	LoadAllAssembliesAndSetupDomain (260ms)
+		LoadAssemblies (1228ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (252ms)
+			TypeCache.Refresh (249ms)
+				TypeCache.ScanAssembly (225ms)
+			ScanForSourceGeneratedMonoScriptInfo (1ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (566ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (501ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (20ms)
+			SetLoadedEditorAssemblies (34ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (5ms)
+			ProcessInitializeOnLoadAttributes (374ms)
+			ProcessInitializeOnLoadMethodAttributes (68ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+========================================================================
+Worker process is ready to serve import requests
+Caller must complete domain reload
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+- Loaded All Assemblies, in  3.077 seconds
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.673 seconds
+Domain Reload Profiling: 5762ms
+	BeginReloadAssembly (225ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (10ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (28ms)
+	RebuildCommonClasses (81ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (53ms)
+	LoadAllAssembliesAndSetupDomain (2714ms)
+		LoadAssemblies (2156ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (686ms)
+			TypeCache.Refresh (605ms)
+				TypeCache.ScanAssembly (552ms)
+			ScanForSourceGeneratedMonoScriptInfo (60ms)
+			ResolveRequiredComponents (18ms)
+	FinalizeReload (2674ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2243ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (41ms)
+			SetLoadedEditorAssemblies (21ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (290ms)
+			ProcessInitializeOnLoadAttributes (1724ms)
+			ProcessInitializeOnLoadMethodAttributes (160ms)
+			AfterProcessingInitializeOnLoad (6ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (16ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.18 seconds
+Refreshing native plugins compatible for Editor in 4.95 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 4847 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 29 unused Assets / (0.8 MB). Loaded Objects now: 5331.
+Memory consumption went from 184.9 MB to 184.1 MB.
+Total: 10.324500 ms (FindLiveObjects: 0.488900 ms CreateObjectMapping: 0.453800 ms MarkObjects: 8.276300 ms  DeleteObjects: 1.104200 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 9a22284fe3817be447336de3de66b15e -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 6736.662733 seconds.
+  path: Assets/Import/Models/Characters/Female
+  artifactKey: Guid(751955f4e90962f43b80b9f5fcc08b53) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female using Guid(751955f4e90962f43b80b9f5fcc08b53) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '975210c83134ce05a1bd853f275dbc4e') in 0.006841 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time since last request: 4.980606 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials
+  artifactKey: Guid(0cff2006abca1e44988f50bf6d909d7b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials using Guid(0cff2006abca1e44988f50bf6d909d7b) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '1e8b3d6894335cd8975eaba7e1c2431f') in 0.000788 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time since last request: 9.049910 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures
+  artifactKey: Guid(8419c43573590f141bbddd95caa860df) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures using Guid(8419c43573590f141bbddd95caa860df) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '77a44c9b7f1451e640fdc54e02d4b7c7') in 0.000719 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time since last request: 1285.893920 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+d3d12: upload buffer was full! Waited for COPY queue for 7.140 ms.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'd6da8f6a0073acc50a6c4e05fc82e9fe') in 0.859321 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 195
+========================================================================
+Received Import Request.
+  Time since last request: 24.910857 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+d3d12: upload buffer was full! Waited for COPY queue for 9.368 ms.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '0f94b0630f06ffd1ac9615c40f4c3647') in 0.252238 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 50.209539 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+d3d12: upload buffer was full! Waited for COPY queue for 8.003 ms.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '9119fd233c38fa2273576b1b6485804a') in 0.208531 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 15.383348 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+d3d12: upload buffer was full! Waited for COPY queue for 13.526 ms.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '244e2023d1814ce3e1d5056187beb113') in 0.182443 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 30.240222 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials/Brows.mat
+  artifactKey: Guid(ea37d4f05415572418a32a2b66814357) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials/Brows.mat using Guid(ea37d4f05415572418a32a2b66814357) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '6b05b3af240e40aa84624a30cda38093') in 0.023612 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials/EyeWhite.mat
+  artifactKey: Guid(9d21cf01bcc0b824284cef46df09b859) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials/EyeWhite.mat using Guid(9d21cf01bcc0b824284cef46df09b859) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '0c794706d9b907e4cc8fd7c671a0bb06') in 0.017255 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000052 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials/Mouth.mat
+  artifactKey: Guid(6608c97f73e7daa43aaa4ddcace83ffa) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials/Mouth.mat using Guid(6608c97f73e7daa43aaa4ddcace83ffa) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '5f820c79b3292af2a95a9774873eb0c0') in 0.020402 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials/Face.mat
+  artifactKey: Guid(193fcacf42ede894baec6b42e949c579) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials/Face.mat using Guid(193fcacf42ede894baec6b42e949c579) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '1e2fa2b1891b18deca63606e831a33b4') in 0.019976 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials/SkinLow.mat
+  artifactKey: Guid(bb1e0903fd5594844b8a3df3aae7d149) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials/SkinLow.mat using Guid(bb1e0903fd5594844b8a3df3aae7d149) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'abc4f6c031b8211cfc11aaa4011fadd1') in 0.018980 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000043 seconds.
+  path: Assets/Import/Models/Characters/Female/Materials/PupilTexture.mat
+  artifactKey: Guid(25567feefbd67e147aaf0cf41a272966) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Materials/PupilTexture.mat using Guid(25567feefbd67e147aaf0cf41a272966) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'ad09f10da8ff6098d43e7b56dff0c3f5') in 0.030756 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 6.328289 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+d3d12: upload buffer was full! Waited for COPY queue for 7.392 ms.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '770ffad5b9beed609cc7a242aae6f56c') in 0.195976 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 60.003634 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+d3d12: upload buffer was full! Waited for COPY queue for 24.801 ms.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '56f15660a2fef421383dd4a5cc6aee13') in 0.221871 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 22.860574 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '207be30feed73af7d052ded6677be393') in 0.120732 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 16.232726 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '0f6d2de852798d48bb11d97495cd87f8') in 0.103320 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 23.397292 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '9261dcaf49a62c4ac4c3e8c8ee2bb7a8') in 0.096372 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 183.312968 seconds.
+  path: Assets/Shaders/SurfaceMapsShader.shader
+  artifactKey: Guid(7098a6efe05bb4b4dbe5ab8941844e02) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Shaders/SurfaceMapsShader.shader using Guid(7098a6efe05bb4b4dbe5ab8941844e02) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '834a9dbaab7a6f499516e61d85719aa8') in 0.036319 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 20.799831 seconds.
+  path: Assets/Import/Models/Characters/Female/Female.fbx
+  artifactKey: Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Female.fbx using Guid(3e615452270a10f4d8a1ba8ed84b3a28) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '2b3855d046ff9b4ccb83d150b9f5876b') in 0.150801 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 197
+========================================================================
+Received Import Request.
+  Time since last request: 18.654327 seconds.
+  path: Assets/Shaders/InvertScreen.shader
+  artifactKey: Guid(61e6908fe4bfd9341a2c53dbeae201d2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Shaders/InvertScreen.shader using Guid(61e6908fe4bfd9341a2c53dbeae201d2) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '0533e9f1ec6cbf25c87f04850be3a79e') in 0.009559 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time since last request: 675.138871 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/eye.png
+  artifactKey: Guid(313b817bc3e53b540aafa927d85a41fc) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/eye.png using Guid(313b817bc3e53b540aafa927d85a41fc) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '5bbc6450c6b637d6b8c80f057eb1a526') in 0.221020 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.326438 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/BrowsAtlas01.png
+  artifactKey: Guid(8844566cbb83f2445ad00d75da505a67) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/BrowsAtlas01.png using Guid(8844566cbb83f2445ad00d75da505a67) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'aa3ad5a027781995b4045dd2506f585d') in 0.025801 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 15.246181 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/BrowsAtlas01.png
+  artifactKey: Guid(8844566cbb83f2445ad00d75da505a67) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/BrowsAtlas01.png using Guid(8844566cbb83f2445ad00d75da505a67) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '4c7b5dc764ebd9651f1bb6421ad37f6e') in 0.027423 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 2.021733 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Makeup.png
+  artifactKey: Guid(2aee38799bcccf7479478e0c1dd20f0c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Makeup.png using Guid(2aee38799bcccf7479478e0c1dd20f0c) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'e3b022798d4f03e0d51f0edf19903f77') in 0.029399 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 4.174180 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Makeup.png
+  artifactKey: Guid(2aee38799bcccf7479478e0c1dd20f0c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Makeup.png using Guid(2aee38799bcccf7479478e0c1dd20f0c) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'f6ad6291f0599cf8348156ec2fab2a79') in 0.018943 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 1.003185 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Mouth.png
+  artifactKey: Guid(755243f22e5635546adc9534dc7127f8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Mouth.png using Guid(755243f22e5635546adc9534dc7127f8) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '4bbd601dab85b34ef77988f70365ed02') in 0.018678 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 4.177846 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Face_Normal.png
+  artifactKey: Guid(c912a8bdb687edf4a80616fe3155239e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Face_Normal.png using Guid(c912a8bdb687edf4a80616fe3155239e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '59df043546eda7143863fc2cf2631a7c') in 0.035954 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 2.921896 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Image_0.003.png
+  artifactKey: Guid(d0fb25e237fa69f49adc3cf3cf23c2ef) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Image_0.003.png using Guid(d0fb25e237fa69f49adc3cf3cf23c2ef) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'fdcd0aabfcd93e8598f759853a41238b') in 0.033650 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 3.687628 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Image_1.002.png
+  artifactKey: Guid(b235e71e6b315ed419a6c124e721c931) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Image_1.002.png using Guid(b235e71e6b315ed419a6c124e721c931) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'f6849982830dc2bd910b074b58bd54d4') in 0.023938 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.751690 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Image_2.003.png
+  artifactKey: Guid(00c3ee53060ed2b41aef4d056b05cdba) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Image_2.003.png using Guid(00c3ee53060ed2b41aef4d056b05cdba) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'e752f9c989016de33b32d880e45af7b0') in 0.018452 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 6.491062 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Hair_Normal.png
+  artifactKey: Guid(b235e71e6b315ed419a6c124e721c931) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Hair_Normal.png using Guid(b235e71e6b315ed419a6c124e721c931) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '2c111bed4a87e0140ba96cd6b3ddad98') in 0.017999 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 4.547910 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Hair_Normal.png
+  artifactKey: Guid(b235e71e6b315ed419a6c124e721c931) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Hair_Normal.png using Guid(b235e71e6b315ed419a6c124e721c931) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'd495fc2c286b72bab617e5385071d399') in 0.058113 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 25.033425 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/eyelines.png
+  artifactKey: Guid(1732a31a02eaa46429377f7fc042e6e8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/eyelines.png using Guid(1732a31a02eaa46429377f7fc042e6e8) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '6f42d175bebc6d436ba693fdebce409c') in 0.018804 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 6.157155 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/eyelines.png
+  artifactKey: Guid(1732a31a02eaa46429377f7fc042e6e8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/eyelines.png using Guid(1732a31a02eaa46429377f7fc042e6e8) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '7f9c84034a55615fbfaf7ec390304913') in 0.016209 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 7.820605 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Mouth_Normal.png
+  artifactKey: Guid(9909f9e2bde6e7f4f8f1b189d2521006) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Mouth_Normal.png using Guid(9909f9e2bde6e7f4f8f1b189d2521006) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '8bb26f53d43c25ef6e4b0f8f557ff0db') in 0.026872 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 3.682396 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Face_Normal.png
+  artifactKey: Guid(c912a8bdb687edf4a80616fe3155239e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Face_Normal.png using Guid(c912a8bdb687edf4a80616fe3155239e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '37d01dcf78ec0580c084a71f126ebedc') in 0.017065 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 113.019101 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Mouth_Normal.png
+  artifactKey: Guid(9909f9e2bde6e7f4f8f1b189d2521006) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Mouth_Normal.png using Guid(9909f9e2bde6e7f4f8f1b189d2521006) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '5012998155155bd3669d99b266247b30') in 0.018893 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 5.959759 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Mouth_Roughness.png
+  artifactKey: Guid(9ce1ba3468bd2bc4cb325ef83d60bb5e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Mouth_Roughness.png using Guid(9ce1ba3468bd2bc4cb325ef83d60bb5e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'c050053a013b8feab92d6029eb8590bc') in 0.016414 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.808958 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Nails.png
+  artifactKey: Guid(11694e728118aaa4b904da1d3acacca0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Nails.png using Guid(11694e728118aaa4b904da1d3acacca0) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'a5ba19531848cb1398b640bffaa6cf9d') in 0.033699 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 5.759666 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Nails.png
+  artifactKey: Guid(11694e728118aaa4b904da1d3acacca0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Nails.png using Guid(11694e728118aaa4b904da1d3acacca0) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'c9d4f3b3c4c7bb1ac69a794d23d7972d') in 0.031901 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.603550 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Pupil0.png
+  artifactKey: Guid(7f2e77e45b5b26a4e82be8c6646946bb) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Pupil0.png using Guid(7f2e77e45b5b26a4e82be8c6646946bb) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'a0c7aeec6a544656409cad216c48f09d') in 0.037300 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 3.113420 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/RGBMap0.png
+  artifactKey: Guid(07e3badde48ee7b439be30f399e53b4e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/RGBMap0.png using Guid(07e3badde48ee7b439be30f399e53b4e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '66b44f6fe2b8882a0a7bee36e8a429b2') in 0.028186 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 1.560167 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Roughness_Head.png
+  artifactKey: Guid(66582e120f26327428bfc72cabd8d5b9) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Roughness_Head.png using Guid(66582e120f26327428bfc72cabd8d5b9) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '809adb4819ae4ba3a3300f6dc2d649c7') in 0.017680 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 1.488535 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Skin_Normal.png
+  artifactKey: Guid(f3c29916005b9c345a1c9a4b1754d177) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Skin_Normal.png using Guid(f3c29916005b9c345a1c9a4b1754d177) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '605e9569bbf0c5a7e3ea3b4ed94f08a0') in 0.019234 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 6.925695 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Skin_Normal.png
+  artifactKey: Guid(f3c29916005b9c345a1c9a4b1754d177) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Skin_Normal.png using Guid(f3c29916005b9c345a1c9a4b1754d177) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'c21d8d7daa13191dd0e16637d7392bcb') in 0.035839 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 26.477341 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/Rougness_Skin.png
+  artifactKey: Guid(3fd154a7e89c9c54b9e30dfc547a10eb) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/Rougness_Skin.png using Guid(3fd154a7e89c9c54b9e30dfc547a10eb) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '32bd41cb6cc4677b9e5834874965c07a') in 0.018261 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 1398.091263 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/RGBMap1.png
+  artifactKey: Guid(342976ceb93527a4c9287438d0ec0421) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/RGBMap1.png using Guid(342976ceb93527a4c9287438d0ec0421) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'e2842304323be0792e807084e6e65ec0') in 0.121348 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 157.306436 seconds.
+  path: Assets/Import/Models/Characters/Female/Textures/RGBMap2.png
+  artifactKey: Guid(62d2f71e3ace2e84f8ee6ea249920290) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Import/Models/Characters/Female/Textures/RGBMap2.png using Guid(62d2f71e3ace2e84f8ee6ea249920290) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '30e30411fdf5109a23bd43a81ea36012') in 0.091235 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2

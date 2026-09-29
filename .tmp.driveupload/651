@@ -1,0 +1,9 @@
+{
+"Date": "16.09.2026 22:55:00",
+"UnityVersion": "2022.3.62f1",
+"com.unity.scriptablebuildpipeline": "1.22.4",
+"com.unity.addressables": "1.25.0",
+"traceEvents": [
+{"name": "Building Use Asset Database (fastest)", "ph": "X", "dur": 970.000000000001, "tid": 1, "ts": 10142, "pid": 1}
+]
+}

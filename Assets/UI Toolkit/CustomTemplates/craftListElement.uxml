@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/UnityStyles.uss?fileID=7433441132597879392&amp;guid=082e0d9368a09074ea47ef65f40a18cf&amp;type=3#UnityStyles" />
+    <Style src="project://database/Assets/UI%20Toolkit/InterfaceStyles.uss?fileID=7433441132597879392&amp;guid=2e9d9069048fa2b409b3d6ac74241a03&amp;type=3#InterfaceStyles" />
+    <ui:VisualElement name="root" tooltip="craft" class="gametext" style="flex-grow: 1; align-items: center; min-height: 30px; margin-bottom: 30px; justify-content: flex-start; padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; margin-left: 10px; margin-top: 10px; margin-right: 10px; min-width: 200px; flex-direction: row;">
+        <ui:ListView selection-type="None" header-title="Recipe" show-foldout-header="false" show-bound-collection-size="false" name="recipe" class="listtext gametext" style="align-self: stretch; align-items: stretch; margin-top: 10px; font-size: 20px;" />
+        <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI/arrow.png?fileID=21300000&amp;guid=e05a147cc9dfdea44bef50b7d1f906ac&amp;type=3#arrow&quot;); min-height: 50px; max-width: 50px; min-width: 50px; margin-right: 10px; margin-left: 10px;" />
+        <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" name="result" class="description" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,89 @@
+DropdownField:enabled .unity-text-element.unity-label.unity-base-field__label.unity-base-popup-field__label.unity-popup-field__label {
+    color: var(--grey-2);
+}
+
+DropdownField:enabled .unity-base-field__input.unity-base-popup-field__input.unity-popup-field__input {
+    border-color: var(--highlight-low);
+}
+
+.unity-toggle__input {
+    align-items: flex-end;
+    flex-direction: row;
+    justify-content: flex-end;
+    min-width: auto;
+    max-width: 30%;
+}
+
+.unity-popup-field__input {
+    align-items: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 30%;
+}
+
+.unity-base-field__label {
+    -unity-text-align: upper-left;
+    padding-left: 5px;
+}
+
+Toggle:focus .unity-text-element.unity-label.unity-base-field__label.unity-toggle__label {
+    color: rgb(255, 255, 255);
+}
+
+.unity-base-field__input.unity-base-slider__input.unity-slider__input {
+    max-width: 50%;
+}
+
+Slider:focus .unity-text-element.unity-label.unity-base-field__label {
+    color: rgb(255, 255, 255);
+}
+
+.unity-foldout__toggle VisualElement.unity-foldout__input {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 100%;
+}
+
+.unity-list-view--with-header > .unity-foldout {
+    width: 100%;
+    align-items: stretch;
+}
+
+.unity-list-view--with-header > .unity-foldout > .unity-foldout__toggle {
+    align-items: stretch;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    align-self: stretch;
+}
+
+.unitystyle-list-center .unity-scroll-view--vertical > .unity-scroll-view__content-and-vertical-scroll-container {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    height: auto;
+    min-height: 0%;
+    max-height: none;
+}
+
+.game-tools-list .unity-list-view__empty-label {
+    display: none;
+}
+
+.crafts-list .unity-list-view__item:hover {
+    background-color: rgba(164, 164, 164, 0.67);
+}
+
+.list-without-foldout .unity-foldout__checkmark {
+    display: none;
+}
+
+.list-without-foldout .unity-foldout__text {
+    -unity-text-align: upper-center;
+    width: 100%;
+}
+
+.list-without-foldout .unity-foldout__toggle {
+}

@@ -1,0 +1,123 @@
+.gametext {
+    -unity-font: initial;
+    -unity-font-style: normal;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/DotGothic16-Regular%20SDF.asset?fileID=11400000&guid=d63ebe258ff3e264297b374d26864e1f&type=2#DotGothic16-Regular SDF");
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    text-overflow: clip;
+    white-space: normal;
+    -unity-text-outline-width: 0;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    letter-spacing: -2px;
+    font-size: 18px;
+}
+
+.button {
+    background-image: none;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-left-radius: 1px;
+    border-top-right-radius: 1px;
+    border-bottom-right-radius: 1px;
+    border-bottom-left-radius: 1px;
+    background-color: rgba(0, 0, 0, 0.61);
+    font-size: 150%;
+    transition-duration: 0.2s;
+    scale: 1 1;
+    border-left-color: rgba(235, 235, 235, 0.43);
+    border-right-color: rgba(235, 235, 235, 0.43);
+    border-top-color: rgba(235, 235, 235, 0.43);
+    border-bottom-color: rgba(235, 235, 235, 0.43);
+    margin-top: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+
+.button:hover {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.scrollelement {
+    margin-bottom: 10px;
+    padding-top: 5px;
+    padding-right: 5px;
+    padding-bottom: 0;
+    padding-left: 5px;
+}
+
+.interfacecolor {
+    background-color: rgba(0, 0, 0, 0.56);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgba(255, 255, 255, 0.65);
+    border-right-color: rgba(255, 255, 255, 0.65);
+    border-top-color: rgba(255, 255, 255, 0.65);
+    border-bottom-color: rgba(255, 255, 255, 0.65);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.listtext {
+    font-size: 16px;
+    -unity-font-style: normal;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+    text-overflow: clip;
+    white-space: normal;
+    -unity-text-outline-width: 0;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    letter-spacing: -2px;
+    text-shadow: 2px 2px 0 rgb(0, 0, 0);
+}
+
+.unity-text-element--inner-input-field-component {
+    color: rgb(0, 0, 0);
+}
+
+.scrollOption {
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+}
+
+.game-tools-list .label-with-mark > .unity-label {
+    text-shadow: -1px -1px 0 rgb(0, 0, 0);
+}
+
+.gametext .description {
+    text-shadow: 2px 2px 0 rgb(0, 0, 0);
+    -unity-text-outline-width: 0;
+}
+
+.escapemenu.button {
+    width: 100%;
+}
+
+.interfacecolor .unity-foldout__checkmark {
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.89);
+}
+
+.interfacecolor .unity-popup-field__input {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.interfacecolor .unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: rgb(239, 239, 239);
+}
+
+.interfacecolor .unity-toggle__checkmark {
+    background-color: rgba(0, 0, 0, 0.49);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
