@@ -10,6 +10,7 @@ Shader "Custom/Surface_Maps"
         [NoScaleOffset] _RoughnessMap ("Roughness Map", 2D) = "white" {}
         _RoughnessIntensity ("Roughness Multiplier", Range(0, 4)) = 1.0
         _Metallic ("Metallic", Range(0, 1)) = 0.0
+        _NormalFactor ("Normal Multiplier", Range(0, 4)) = 1.0
 
         [NoScaleOffset] _rgbmTex1 ("RGB Mask 1", 2D) = "black" {}
 
@@ -58,6 +59,7 @@ Shader "Custom/Surface_Maps"
         fixed4 _MainColor;
         half _RoughnessIntensity;
         half _Metallic;
+        half _NormalFactor;
 
         fixed3 _ColR1, _ColG1, _ColB1, _ColR2, _ColG2, _ColB2;
         half _ColR1Fac, _ColG1Fac, _ColB1Fac, _ColR2Fac, _ColG2Fac, _ColB2Fac;
@@ -94,11 +96,11 @@ Shader "Custom/Surface_Maps"
             o.Albedo = c.rgb;
             o.Alpha = c.a;
 
-            o.Normal = UnpackNormal(tex2D(_BumpMap, IN.uv_MainTex));
+            o.Normal = UnpackScaleNormal(tex2D(_BumpMap, IN.uv_MainTex), _NormalFactor);
 
             half roughness = (1 - tex2D(_RoughnessMap, IN.uv_MainTex)) * _RoughnessIntensity;
             
-            o.Smoothness = saturate(roughness);
+            o.Smoothness = roughness;
             
             o.Metallic = _Metallic; 
         }
