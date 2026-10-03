@@ -1,0 +1,25 @@
+name: Sync to Public Repo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private repo
+        uses: actions/checkout@v4
+
+      - name: Pushes specific folder to public repo
+        uses: dmnemec/copy_file_to_another_repo_action@main
+        env:
+          API_TOKEN_GITHUB: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        with:
+          source_file: 'Assets/Classes/BonePhysics'
+          destination_repo: 'semachkin/simplebonephysics'
+          destination_folder: '/'
+          user_email: 'your-email@example.com'
+          user_name: 'Semachkin'
+          commit_message: 'Auto-sync from private repository'
