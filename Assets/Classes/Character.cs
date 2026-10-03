@@ -646,22 +646,6 @@ public class Character : MonoBehaviour
         }
     }
 
-    Vector3 moveForce;
-    Vector3 moveDirection;
-    Vector3 rotationTarget = Vector3.forward;
-
-    public Vector3 MoveDirection
-    {
-        get => moveDirection;
-        set
-        {
-            if (value.magnitude > 0)
-                rotationTarget = value.normalized;
-
-            moveDirection = value;
-        }
-    }
-
     public static Character CreateCharacter(CharacterSerialized characterSerialized)
     {
         CharacterDescription.Gender gender = characterSerialized.description.gender;
@@ -778,6 +762,23 @@ public class Character : MonoBehaviour
         }
     }
 
+    Vector3 moveDirection;
+    Vector3 rotationTarget = Vector3.forward;
+    float moveTime;
+    float standingTime;
+
+    public Vector3 MoveDirection
+    {
+        get => moveDirection;
+        set
+        {
+            if (value.magnitude > 0)
+                rotationTarget = value;
+
+            moveDirection = value;
+        }
+    }
+
     public void Update()
     {
         if (moveDirection.magnitude > 0)
@@ -794,27 +795,9 @@ public class Character : MonoBehaviour
 
         if (characterComponents != null)
         {
-            Vector3 force = moveDirection;
-            float speed = 0;
-
-            if (characterState.HasState(State.Walk))
-            {
-                speed = stats.speed;
-
-                if (characterState.RunRequest)
-                    characterState.AddState(State.Run);
-                else
-                    characterState.RemoveState(State.Run);
-
-                if (characterState.HasState(State.Run))
-                    speed *= 2;
-            }
-
-            moveForce = force * speed;
-
             Animator animator = characterComponents.animator;
 
-            animator.SetFloat("Speed", speed);
+            animator.SetFloat("Speed", characterComponents.rigidBody.velocity.magnitude);
             animator.SetBool("Swim", characterState.HasState(State.Swim));
             animator.SetBool("Freefall", characterState.HasState(State.Freefall));
         }
@@ -823,7 +806,7 @@ public class Character : MonoBehaviour
     void FixedUpdate()
     {
         transform.rotation = Quaternion.RotateTowards(
-            transform.rotation, Quaternion.LookRotation(rotationTarget, Vector3.up), Time.deltaTime * Mathf.Rad2Deg * 10
+            transform.rotation, Quaternion.LookRotation(rotationTarget.normalized, Vector3.up), Time.deltaTime * Mathf.Rad2Deg * 10
         );
 
         if (characterComponents != null)
@@ -849,6 +832,37 @@ public class Character : MonoBehaviour
                 characterState.RemoveState(State.Freefall);
                 characterState.RemoveState(State.Jump);
             }
+
+            float speed = 0;
+
+            if (characterState.HasState(State.Walk))
+            {
+                moveTime = Mathf.Min(moveTime + Time.fixedDeltaTime, Stats.config.accelerationTime);
+                float acceleration = moveTime/Stats.config.accelerationTime;
+
+                standingTime = Stats.config.decelerationTime * (1 - acceleration);
+
+                speed = stats.speed * Stats.config.accelerationCurve.Evaluate(acceleration);
+
+                if (characterState.RunRequest)
+                    characterState.AddState(State.Run);
+                else
+                    characterState.RemoveState(State.Run);
+
+                if (characterState.HasState(State.Run))
+                    speed *= 2;
+            }
+            else
+            {
+                standingTime = Mathf.Min(standingTime + Time.fixedDeltaTime, Stats.config.decelerationTime);
+                float deceleration = standingTime/Stats.config.decelerationTime;
+
+                moveTime = Stats.config.accelerationTime * (1 - deceleration);
+
+                speed = stats.speed * Stats.config.decelerationCurve.Evaluate(deceleration);
+            }
+
+            Vector3 moveForce = rotationTarget * speed;
 
             Vector3 velocity = characterComponents.rigidBody.velocity;
             Vector3 horizontalVelocity = new Vector3(velocity.x, 0, velocity.z);

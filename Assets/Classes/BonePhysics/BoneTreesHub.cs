@@ -20,7 +20,7 @@ public class BoneTreesHub : MonoBehaviour
             if (!value)
             {
                 foreach (BoneTree tree in Trees)
-                    BonesPhysic.ResetBone(tree.root, Time.fixedDeltaTime);
+                    BonePhysics.ResetBone(tree.root, Time.fixedDeltaTime);
             }
 
             active = value;
@@ -43,7 +43,7 @@ public class BoneTreesHub : MonoBehaviour
 
         float distance = (Camera.main.transform.position - transform.position).magnitude;
 
-        if (distance <= BonesPhysic.Instance.minCameraDistance)
+        if (distance <= BonePhysics.Instance.minCameraDistance)
         {
             active = true;
             goto UpdateActive;
@@ -53,7 +53,7 @@ public class BoneTreesHub : MonoBehaviour
 
         bool onScreen = viewportPoint.x > 0 && viewportPoint.x < 1 && viewportPoint.y > 0 && viewportPoint.y < 1;
         
-        active = distance <= BonesPhysic.Instance.maxCameraDistance && onScreen;
+        active = distance <= BonePhysics.Instance.maxCameraDistance && onScreen;
         
         UpdateActive:
 

@@ -88,23 +88,23 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5772727
     - _GlossyReflections: 1
-    - _Metallic: 0
+    - _Metallic: 0.066
     - _Mode: 1
-    - _NormalFactor: 1.09
+    - _NormalFactor: 0.77
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RoughnessIntensity: 2.35
+    - _RoughnessIntensity: 2.49
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _ColB1: {r: 0, g: 0, b: 1, a: 1}
+    - _ColB1: {r: 0.75686276, g: 0.47058824, b: 0.49019608, a: 1}
     - _ColB2: {r: 0, g: 0, b: 1, a: 1}
-    - _ColG1: {r: 0, g: 1, b: 0, a: 1}
+    - _ColG1: {r: 0.85490197, g: 0.31764707, b: 0.31764707, a: 1}
     - _ColG2: {r: 0, g: 1, b: 0, a: 1}
-    - _ColR1: {r: 1, g: 0, b: 0, a: 1}
+    - _ColR1: {r: 1, g: 0.6, b: 0.4862745, a: 1}
     - _ColR2: {r: 1, g: 0, b: 0, a: 1}
     - _Color: {r: 1, g: 0.80784285, b: 0.64313734, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TestMode: 1
   playerSettings:
-    _quality: 0
+    _quality: 3
     _language: ru
     _screenMode: 3
-    screenWidth: 1152
-    screenHeight: 864
+    screenWidth: 1920
+    screenHeight: 1080
     controls:
       inventory: 105
       craft: 101
@@ -28,9 +28,9 @@ MonoBehaviour:
   cameraConfig:
     constConfig:
       maxRadius: 7
-      minRadius: 2
+      minRadius: 1
       runZoom: -0.1
-      thirdCameraOffset: {x: 0.3, y: -0.38, z: 0}
+      thirdCameraOffset: {x: 0.1, y: -0.25, z: 0}
       zoomSpeed: 0.5
       shakeForce: 0.2
       shakeSideFactor: 0.5

@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class BoneTree : MonoBehaviour
 {
-    public BonesPhysic.Bone root;
+    public BonePhysics.Bone root;
     public BonePhysicsConfig config;
 
     [HideInInspector]
@@ -14,16 +14,31 @@ public class BoneTree : MonoBehaviour
 
     public bool Gravity;
 
+    public bool Collision = true;
+
     [Range(0, 1)]
     public float influence = 1;
 
     public bool? Active => hub?.Active;
 
-    void Awake() => root = new BonesPhysic.Bone(transform, this);
+    [HideInInspector]
+    public float[] maxAnglesCos;
+
+    void Awake()
+    {
+        root = new BonePhysics.Bone(transform, this);
+
+        maxAnglesCos = new float[config.maxAngles.Length];
+
+        for (int i = 0; i < config.maxAngles.Length; i++)
+        {
+            maxAnglesCos[i] = Mathf.Cos(config.maxAngles[i] * Mathf.Deg2Rad);
+        }
+    }
 
     void FixedUpdate()
     {
         if (Active == true)
-            BonesPhysic.UpdateBone(root, Time.fixedDeltaTime);
+            BonePhysics.UpdateBone(root, Time.fixedDeltaTime);
     }
 }

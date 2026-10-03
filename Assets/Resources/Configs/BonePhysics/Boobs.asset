@@ -12,6 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 883f93cc01f69df438b3d55de1e0bef3, type: 3}
   m_Name: Boobs
   m_EditorClassIdentifier: 
-  Dumping: 0.248
-  Stiffness: 16.9
-  Mass: 2
+  Dumping: 0.134
+  Stiffness: 15.2
+  Mass: 32.1
+  Elasticity: 147
+  Elastic: 1
+  ConstMaxAngle: 0
+  maxAngles:
+  - 50.1
+  - 19.5
+  minStretch: 0.571
+  maxStretch: 1
