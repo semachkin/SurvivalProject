@@ -2,11 +2,13 @@ Shader "Custom/Backface_Fade"
 {
     Properties 
     {
-        _Color ("Color (RGBA)", Color) = (1,1,1,0.5)
-        _MainTex ("Albedo (RGB)", 2D) = "white" {}
+        _Color ("Color", Color) = (1,1,1,0.5)
+        _MainTex ("Albedo", 2D) = "white" {}
         [NoScaleOffset] _BumpMap ("Normal Map", 2D) = "bump" {}
         _Glossiness ("Smoothness", Range(0,1)) = 0.5
         _Metallic ("Metallic", Range(0,1)) = 0.0
+        _Alpha ("Alpha", Range(0, 2)) = 1.0
+        _Normal ("Normal", Range(0, 2)) = 1.0
     }
     SubShader 
     {
@@ -20,6 +22,8 @@ Shader "Custom/Backface_Fade"
         sampler2D _BumpMap;
         half _Glossiness;
         half _Metallic;
+        half _Alpha;
+        half _Normal;
         fixed4 _Color;
 
         struct Input 
@@ -33,12 +37,12 @@ Shader "Custom/Backface_Fade"
 
             o.Albedo = c.rgb;
 
-            o.Normal = UnpackNormal(tex2D(_BumpMap, IN.uv_MainTex));
+            o.Normal = UnpackScaleNormal(tex2D(_BumpMap, IN.uv_MainTex), _Normal);
 
             o.Metallic = _Metallic;
             o.Smoothness = _Glossiness;
 
-            o.Alpha = c.a;
+            o.Alpha = 1 - (1 - c.a) * _Alpha;
         }
 
         ENDCG

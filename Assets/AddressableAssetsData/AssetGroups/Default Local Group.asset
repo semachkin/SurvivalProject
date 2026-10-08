@@ -16,7 +16,37 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 9e3b1a02970242144b93baf2c9a147c2
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 459b2e260b044334086c2a59bd359457
+    m_Address: Assets/Resources_moved/Prefabs/Characters/Cloth/Glasses.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47c95ec69297fa54280e5cdd2deda052
+    m_Address: Assets/Resources_moved/Prefabs/Characters/Cloth/Heels.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 612ea73551c42914da773764e5c67018
+    m_Address: Assets/Resources_moved/Prefabs/Characters/Cloth/Shirt.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ab66aacd396ac245be165b73ffe5a66
+    m_Address: Assets/Resources_moved/Prefabs/Characters/Cloth/Bra.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c71bdd0adac36304ba088fd50bc8a043
+    m_Address: Assets/Resources_moved/Prefabs/Characters/Cloth/Underpants.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d701c0b657edf0447bc8dcbfa79b6856
+    m_Address: Assets/Resources_moved/Prefabs/Characters/Cloth/Pants.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: c0a5cb8ac57655b4fa0732e819f8f2c8, type: 2}
   m_SchemaSet:

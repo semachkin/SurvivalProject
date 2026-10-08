@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityExtens;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class Character : MonoBehaviour
 {
@@ -45,8 +47,31 @@ public class Character : MonoBehaviour
         }
     }
 
+    public class EquipmentObject
+    {
+        public AsyncOperationHandle<GameObject> loadHandle;
+
+        GameObject _obj;
+        public ShapeKeysDriver shapeKeysDriver;
+
+        public ClothObject clothObject;
+
+        public GameObject obj
+        {
+            get => _obj;
+            set 
+            {
+                _obj = value;
+                shapeKeysDriver = obj.GetComponent<ShapeKeysDriver>();
+            }
+        }
+
+
+        public EquipmentObject(AsyncOperationHandle<GameObject> loadHandle) => this.loadHandle = loadHandle;
+    }
+
     [System.Serializable]
-    public class Inventory 
+    public class Inventory : ISerializationCallbackReceiver
     {
         public List<ItemsStack> items;
         public List<ItemsStack> equipment;
@@ -55,7 +80,7 @@ public class Character : MonoBehaviour
         [System.NonSerialized]
         public int selectedToolIndex = -1;
 
-        public delegate void InventoryDelegate();
+        public delegate void InventoryDelegate(string id, bool status);
 
         public event InventoryDelegate OnEquipmentUpdated;
 
@@ -67,15 +92,38 @@ public class Character : MonoBehaviour
 
         public event ToolDelegate OnToolEquipped;
 
+        public Dictionary<string, EquipmentObject> equipmentObjects;
+
+        public static readonly Dictionary<Filter, int> listsItemsLimit = new Dictionary<Filter, int>
+        {
+            {Filter.Items, int.MaxValue },
+            {Filter.Equipment, 20 },
+            {Filter.Hotbar, 5},
+            {Filter.None, int.MaxValue}
+        };
+
         [System.Flags]
         public enum Filter
         {
+            None = 0,
             Items = 1,
             Equipment = 2,
             Hotbar = 4,
             All = Items | Equipment | Hotbar,
             Avaiable = Items | Hotbar
         };
+
+        public Filter ListToFilter(List<ItemsStack> list)
+        {
+            if (list == items)
+                return Filter.Items;
+            else if (list == equipment)
+                return Filter.Equipment;
+            else if (list == hotbar)
+                return Filter.Hotbar;
+
+            return Filter.None;
+        }
 
         public int ItemCount(string id, Filter filter)
         {
@@ -169,7 +217,13 @@ public class Character : MonoBehaviour
                     stack.count += count;
 
                     if (stack.count < 1)
+                    {
                         list.RemoveAt(i);
+                        if (list == equipment)
+                        {
+                            OnEquipmentUpdated.Invoke(id, false);
+                        }
+                    }
 
                     hasStack = true;
                     break;
@@ -177,12 +231,15 @@ public class Character : MonoBehaviour
             }
 
             if (!hasStack)
+            {
                 list.Add(new ItemsStack(id, count));
+                if (list == equipment)
+                {
+                    OnEquipmentUpdated.Invoke(id, true);
+                }
+            }
 
             OnItemAdded.Invoke(list, id, count);
-
-            if (list == equipment)
-                OnEquipmentUpdated.Invoke();
         }
         
         public void EquipTool(int index)
@@ -197,6 +254,16 @@ public class Character : MonoBehaviour
             {
                 selectedToolIndex = -1;
             }
+        }
+
+        public virtual void OnAfterDeserialize()
+        {
+            equipmentObjects = new Dictionary<string, EquipmentObject>();
+        }
+
+        public virtual void OnBeforeSerialize()
+        {
+            
         }
     }
 
@@ -252,6 +319,8 @@ public class Character : MonoBehaviour
         public ShapeKeysDriver.Mapping mapping;
         public List<BoneTree> boneTrees;
 
+        public List<ClothObject.BodyBoneTreeModifier> modifiers = new();
+
         public BodySliderBones(List<BoneTree> boneTrees, ShapeKeysDriver.Mapping mapping, ShapeKeysDriver.MinMaxRange range)
         {
             this.boneTrees = boneTrees;
@@ -267,20 +336,58 @@ public class Character : MonoBehaviour
         public ShapeKeysDriver shapeKeysDriver;
         [System.NonSerialized]
         public Dictionary<string, BodySliderBones> boneTrees;
+        [System.NonSerialized]
+        public Dictionary<string, EquipmentObject> equipmentObjects;
+        [System.NonSerialized]
+        public CharacterComponents.SliderType slidersType;
+
+        public void ApplyBoneTree(string key, float value)
+        {
+            if (boneTrees.TryGetValue(key, out BodySliderBones shapeBones))
+            {
+                float mapped = ShapeKeysDriver.MapValue(value, shapeBones.mapping, shapeBones.range);
+
+                foreach (ClothObject.BodyBoneTreeModifier modifier in shapeBones.modifiers)
+                    mapped *= modifier.factor;
+
+                foreach (BoneTree boneTree in shapeBones.boneTrees)
+                    boneTree.influence = mapped;
+            }
+        }
+
+        public void SetBoneTreeModifiers(ClothObject.BodyBoneTreeModifier[] modifiers, bool status)
+        {
+            foreach (ClothObject.BodyBoneTreeModifier modifier in modifiers)
+            {
+                if (boneTrees.TryGetValue(modifier.boneTree, out BodySliderBones shapeBones))
+                {
+                    if (status)
+                        shapeBones.modifiers.Add(modifier);
+                    else
+                        shapeBones.modifiers.Remove(modifier);
+
+                    ApplyBoneTree(modifier.boneTree, GetSlider(modifier.boneTree));
+                }
+            }
+        }
 
         public void ApplyShape(string key) 
         {
             float value = GetSlider(key);
 
-            shapeKeysDriver.SetKey(key, Mathf.Clamp01(value));
+            shapeKeysDriver?.SetKey(key, value);
 
-            if (boneTrees.TryGetValue(key, out BodySliderBones shapeBones))
+            if (slidersType == CharacterComponents.SliderType.Body)
             {
-                float mapped = ShapeKeysDriver.MapValue(value, shapeBones.mapping, shapeBones.range);
+                foreach (KeyValuePair<string, EquipmentObject> kvp in equipmentObjects)
+                {
+                    EquipmentObject equipmentObject = kvp.Value;
 
-                foreach (BoneTree boneTree in shapeBones.boneTrees)
-                    boneTree.influence = mapped;
+                    equipmentObject.shapeKeysDriver?.SetKey(key, value);
+                }
             }
+
+            ApplyBoneTree(key, value);
         }
 
         public float GetSlider(string name) => dictionary.TryGetValue(name, out float value) ? value : 0f;
@@ -365,15 +472,15 @@ public class Character : MonoBehaviour
         public CharacterComponent penis = new();
 
         [System.Serializable]
+        public enum SliderType
+        {
+            Head,
+            Body
+        }
+
+        [System.Serializable]
         public class CharacterSlidersBoneTree
         {
-            [System.Serializable]
-            public enum SliderType
-            {
-                Head,
-                Body
-            }
-
             public SliderType type;
 
             public ShapeKeysDriver.Mapping mapping;
@@ -547,6 +654,11 @@ public class Character : MonoBehaviour
             description.bodySliders.shapeKeysDriver = body?.GetComponent<ShapeKeysDriver>();
             description.headSliders.shapeKeysDriver = head?.GetComponent<ShapeKeysDriver>();
 
+            description.bodySliders.slidersType = SliderType.Body;
+            description.headSliders.slidersType = SliderType.Head;
+
+            description.bodySliders.equipmentObjects = character.inventory.equipmentObjects;
+
             initialBodyMaterials = (Material[])body.materials.Clone();
 
             foreach (CharacterSlidersBoneTree sliderBoneTree in character.sliderBoneTrees)
@@ -555,7 +667,7 @@ public class Character : MonoBehaviour
 
                 BodySliderBones bones = new BodySliderBones(boneTrees, sliderBoneTree.mapping, sliderBoneTree.range);
 
-                if (sliderBoneTree.type == CharacterSlidersBoneTree.SliderType.Body)
+                if (sliderBoneTree.type == SliderType.Body)
                     description.bodySliders.boneTrees[sliderBoneTree.sliderName] = bones;
                 else
                     description.headSliders.boneTrees[sliderBoneTree.sliderName] = bones;
@@ -702,9 +814,59 @@ public class Character : MonoBehaviour
         inventory.AddToList(inventory.items, item.id, (int)item.count);
     }
 
-    public void UpdateEquipment() 
+    void LinkEquipmentToRig(SkinnedMeshRenderer mesh)
     {
-        
+        if (mesh == null) return;
+
+        mesh.bones = characterComponents.body.bones;
+        mesh.rootBone = characterComponents.body.rootBone;
+    }
+
+    void UpdateEquipment(string id, bool status) 
+    {
+        if (ResourcesManager.Instance.ClothObjects.ContainsKey(id)) 
+        {
+            if (status && !inventory.equipmentObjects.ContainsKey(id))
+            {
+                ResourcesManager.Instance.ClothObjects.TryGetValue(id, out ClothObject clothObject);
+
+                AsyncOperationHandle<GameObject> loadHandle = clothObject.assetReference.LoadAssetAsync<GameObject>();
+
+                EquipmentObject equipmentObject = new EquipmentObject(loadHandle);
+
+                inventory.equipmentObjects.Add(id, equipmentObject);
+
+                loadHandle.Completed += opHandle => {
+                    if (opHandle.Status == AsyncOperationStatus.Succeeded)
+                    {
+                        GameObject obj = Instantiate(opHandle.Result, transform);
+                                                
+                        equipmentObject.obj = obj;
+
+                        LinkEquipmentToRig(obj.GetComponent<SkinnedMeshRenderer>());
+
+                        description.bodySliders.SetBoneTreeModifiers(clothObject.boneTreeModifiers, true);
+                    }
+                };
+            }
+            else if (inventory.equipmentObjects.TryGetValue(id, out EquipmentObject equipmentObject))
+            {
+                print($"Unload {equipmentObject.obj}");
+
+                ResourcesManager.Instance.ClothObjects.TryGetValue(id, out ClothObject clothObject);
+
+                description.bodySliders.SetBoneTreeModifiers(clothObject.boneTreeModifiers, false);
+
+                Destroy(equipmentObject.obj);
+
+                if (equipmentObject.loadHandle.IsValid())
+                {
+                    Addressables.Release(equipmentObject.loadHandle);
+                }
+
+                inventory.equipmentObjects.Remove(id);
+            }
+        }
     }
 
     public void Teleport(Vector3 position)
@@ -727,6 +889,11 @@ public class Character : MonoBehaviour
     {
         inventory.OnEquipmentUpdated += UpdateEquipment;
         inventory.OnToolEquipped += ToolEquipped;
+
+        foreach (ItemsStack item in inventory.equipment)
+        {
+            UpdateEquipment(item.id, true);
+        }
 
         characterComponents.waterPhysics.InWaterChange += (status) => 
         {

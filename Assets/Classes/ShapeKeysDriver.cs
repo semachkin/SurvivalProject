@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[ExecuteInEditMode]
+[ExecuteAlways]
 public class ShapeKeysDriver : MonoBehaviour
 {
     [System.Serializable]
@@ -21,7 +21,9 @@ public class ShapeKeysDriver : MonoBehaviour
     {
         Normal = 0,
         Inverse = 1,
-        Squared = 2
+        Squared = 2,
+        Max = 4,
+        Min = 8
     }
 
     [System.Serializable]
@@ -44,13 +46,15 @@ public class ShapeKeysDriver : MonoBehaviour
         public MinMaxRange range;
         [Range(0, 1)]
         public float value;
+        [HideInInspector]
+        public float drivedValue;
 
         [HideInInspector]
         public float appliedValue;
 
         public float RangedValue => range.Lerp(value);
 
-        public float Mapped => ShapeKeysDriver.MapValue(RangedValue, mapping, range);
+        public float Mapped => ShapeKeysDriver.MapValue(this);
 
         public bool driver;
 
@@ -62,7 +66,7 @@ public class ShapeKeysDriver : MonoBehaviour
         {
             foreach (DrivedShapeKey shapeKey in drivedShapeKeys)
             {
-                float ranged = shapeKey.range.Lerp(shapeKey.driverRange.Normal(RangedValue));
+                float ranged = shapeKey.range.Lerp(shapeKey.driverRange.Normal(Mapped));
 
                 shapeKey.value = ShapeKeysDriver.MapValue(ranged, shapeKey.mapping, shapeKey.range);
             }
@@ -91,6 +95,27 @@ public class ShapeKeysDriver : MonoBehaviour
 
         return result;
     }
+    public static float MapValue(ShapeKey shapeKey)
+    {
+        Mapping mapping = shapeKey.mapping;
+        float result = shapeKey.RangedValue;
+
+        if (mapping == Mapping.Normal)
+        {
+            return result;
+        }
+
+        if (mapping.HasFlag(Mapping.Max))
+        {
+            result = Mathf.Max(result, shapeKey.drivedValue);
+        }
+        else if (mapping.HasFlag(Mapping.Min))
+        {
+            result = Mathf.Min(result, shapeKey.drivedValue);
+        }
+
+        return ShapeKeysDriver.MapValue(result, mapping, shapeKey.range);
+    }
 
     public void ApplyKey(ShapeKey shapeKey, string key)
     {
@@ -100,7 +125,15 @@ public class ShapeKeysDriver : MonoBehaviour
 
             foreach (DrivedShapeKey drived in shapeKey.drivedShapeKeys)
             {
-                SetBlendShape(drived.key, drived.value);
+                if (shapeKeys.TryGetValue(drived.key, out ShapeKey shapeKeyRef))
+                {
+                    shapeKeyRef.drivedValue = drived.value;
+                    ApplyKey(shapeKeyRef, drived.key);
+                }
+                else
+                {
+                    SetBlendShape(drived.key, drived.value);
+                }
             }
         }
         else 

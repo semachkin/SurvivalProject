@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Packed Assets
+  m_EditorClassIdentifier: 
+  m_GroupName: Packed Assets
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 0cf5e417eb95e8e4bb0ce95468feeabb
+  m_SerializeEntries:
+  - m_GUID: 23ebf781851723f4daa0cb4838a474c1
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil5.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3abe8854a60767243aa30aae71391d25
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil7.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4db60f9d76fe986428411e4d5aa4334c
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil9.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bdca06fe1413294f9b8da24823ae53b
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil1.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ef3c3a326edaa341a9002b9099d0914
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil3.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7933d4a6c96141f4aaaf8328f134641d
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil4.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81522a7a718572e4d81aab482273b5a0
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil0.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 845c744a5672ac142b5cb5428580e6bc
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil6.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc8813543c2fd1344be8d00caec350ce
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil91.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bec73f971ff13754d9cc5775afc65ebb
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil92.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5ff3e6a981a6aa479a438e834c8d03a
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil8.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5f417a1f5d0c9444a9504e331fa6279
+    m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil2.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c0a5cb8ac57655b4fa0732e819f8f2c8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 7dfb50a580df3604dbe4b114684ac1be, type: 2}
+    - {fileID: 11400000, guid: 52192eb2dad9377409001fed01ca3aa5, type: 2}

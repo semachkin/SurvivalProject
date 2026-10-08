@@ -746,7 +746,6 @@ public class GameInterface : MonoBehaviour
                     hoverBuffer.labelText = $"{handle.Result} ({hoverBuffer.tempStack.count})";
                 };
 
-                currentInventory.AddToList(hoverBuffer.list, hoverBuffer.stack.id, -count);
                 hoverBuffer.listView.RefreshItems();
 
                 hoverBuffer.active = false;
@@ -755,16 +754,22 @@ public class GameInterface : MonoBehaviour
             {
                 List<Character.ItemsStack> items = hoverBuffer.selectedListView.itemsSource as List<Character.ItemsStack>;
 
-                if (hoverBuffer.selectedListView == toolsList && items.Count >= 3) 
+                Character.Inventory.Filter itemsFiler = currentInventory.ListToFilter(items);
+
+                if (items.Count >= Character.Inventory.listsItemsLimit[itemsFiler])
                 {
-                    currentInventory.AddToList(hoverBuffer.usedList, hoverBuffer.tempStack.id, hoverBuffer.tempStack.count);
                     hoverBuffer.tempStack.id = string.Empty;
 
                     hoverBuffer.listView.RefreshItems();
                     return;
                 }
 
-                currentInventory.AddToList(items, hoverBuffer.tempStack.id, hoverBuffer.tempStack.count);
+                if (hoverBuffer.usedList != items)
+                {
+                    currentInventory.AddToList(hoverBuffer.usedList, hoverBuffer.tempStack.id, -hoverBuffer.tempStack.count);
+                    currentInventory.AddToList(items, hoverBuffer.tempStack.id, hoverBuffer.tempStack.count);
+                }
+
                 hoverBuffer.tempStack.id = string.Empty;
 
                 hoverBuffer.selectedListView.RefreshItems();

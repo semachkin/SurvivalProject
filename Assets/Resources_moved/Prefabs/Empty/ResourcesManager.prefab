@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2116825180607812920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7522496638856473028}
+  - component: {fileID: 5848130133989222039}
+  m_Layer: 0
+  m_Name: ResourcesManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7522496638856473028
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116825180607812920}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5848130133989222039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116825180607812920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e0669ddeeb59d43b43259270cced85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  globalConfig: {fileID: 11400000, guid: f2f90fbf99155564682ceb828d9d228c, type: 2}
+  statsConfig: {fileID: 11400000, guid: a7b93f0c0e4b29148a7a9e04118df797, type: 2}
+  invisibleMaterial: {fileID: 2100000, guid: 2ee7cbc3338beec47847df3199740e70, type: 2}
+  characterSounds: {fileID: 2345402432383310770, guid: 5819306ff4bf4a1459b57d26bd6b721d, type: 3}
+  CharactersModels:
+    keys: 01000000
+    values:
+    - keys: 01000000
+      values:
+      - {fileID: 959403358236389963, guid: 20188ab11ee0e3342af244ce1c636e6a, type: 3}
+  FootstepsAudioClips:
+    keys: 0100000002000000
+    values:
+    - minPitch: 1.1
+      maxPitch: 1.2
+      clips:
+      - {fileID: 8300000, guid: ed3e49a9a026b6f4f9d894bf10b2c106, type: 3}
+      - {fileID: 8300000, guid: 8ac7a38889015dd49862e0e2bb2f3f71, type: 3}
+      - {fileID: 8300000, guid: 6b4cd1bbcf96f2d49ad15d7ae0a4337a, type: 3}
+      - {fileID: 8300000, guid: 5fb1f575f696f4642b4fe907fa4ebf61, type: 3}
+      - {fileID: 8300000, guid: 7eb2a5a85422ae54db5a26e9e314e681, type: 3}
+      - {fileID: 8300000, guid: f1ad98c069e69594babd621987118514, type: 3}
+    - minPitch: 0.9
+      maxPitch: 1.1
+      clips:
+      - {fileID: 8300000, guid: 83c687a26d51b414d8358ae2e7578654, type: 3}
+      - {fileID: 8300000, guid: 8ecd7eb59c20fb14092e03afe2584423, type: 3}
+      - {fileID: 8300000, guid: 3d5159c9ffedeb0458ffb3a2ae1f797a, type: 3}
+  WaterSplashSounds:
+    minPitch: 1
+    maxPitch: 1
+    clips:
+    - {fileID: 8300000, guid: 6e6733aaea3a2864881ef9dca8ea2913, type: 3}
+    - {fileID: 8300000, guid: c387d102cbf721843b8554c16208a750, type: 3}
+    - {fileID: 8300000, guid: f77d6c59fee94ad4eb2468d30703af66, type: 3}

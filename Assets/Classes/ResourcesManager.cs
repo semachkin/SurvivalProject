@@ -98,6 +98,8 @@ public class ResourcesManager : MonoBehaviour
 
         public bool TryGetValue(TKey key, out TValue value) => dictionary.TryGetValue(key, out value);
 
+        public bool ContainsKey(TKey key) => dictionary.ContainsKey(key);
+
         public virtual void OnBeforeSerialize()
         {
             foreach (var kvp in dictionary)
@@ -142,6 +144,8 @@ public class ResourcesManager : MonoBehaviour
 
     public SyncDictionary<Character.CharacterDescription.Gender, SyncDictionary<Character.CharacterDescription.Race, GameObject>> CharactersModels;
 
+    public Dictionary<string, ClothObject> ClothObjects = new();
+
     public Dictionary<string, GameObject> Hairs = new();
 
     public Dictionary<CraftRecipe.CraftType, List<CraftRecipe>> CraftRecipes = new();
@@ -156,6 +160,7 @@ public class ResourcesManager : MonoBehaviour
 
         LoadHairs();
         LoadCraftRecipes();
+        LoadClothObjects();
     }
 
     void LoadHairs()
@@ -163,7 +168,7 @@ public class ResourcesManager : MonoBehaviour
         GameObject[] hairs = Resources.LoadAll<GameObject>("GameModels/Hairs");
 
         foreach (GameObject hair in hairs)
-            Hairs[hair.name] = hair;
+            Hairs.Add(hair.name, hair);
     }
 
     void LoadCraftRecipes()
@@ -178,6 +183,19 @@ public class ResourcesManager : MonoBehaviour
             List<CraftRecipe> list = CraftRecipes[recipe.craftType];
 
             list.Add(recipe);
+        }
+    }
+
+    void LoadClothObjects()
+    {
+        ClothObject[] clothObjects = Resources.LoadAll<ClothObject>("ClothObjects");
+
+        foreach (ClothObject clothObject in clothObjects)
+        {
+            if (!ClothObjects.ContainsKey(clothObject.id))
+            {
+                ClothObjects.Add(clothObject.id, clothObject);
+            }
         }
     }
 }

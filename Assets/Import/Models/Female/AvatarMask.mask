@@ -1,0 +1,201 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AvatarMask
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 1
+  - m_Path: Body
+    m_Weight: 0
+  - m_Path: Head
+    m_Weight: 0
+  - m_Path: rig
+    m_Weight: 0
+  - m_Path: rig/arm.IK.L
+    m_Weight: 0
+  - m_Path: rig/arm.IK.R
+    m_Weight: 0
+  - m_Path: rig/forearm.IK.L
+    m_Weight: 0
+  - m_Path: rig/forearm.IK.R
+    m_Weight: 0
+  - m_Path: rig/knee.IK.L
+    m_Weight: 0
+  - m_Path: rig/knee.IK.R
+    m_Weight: 0
+  - m_Path: rig/root
+    m_Weight: 0
+  - m_Path: rig/root/shoe.L
+    m_Weight: 1
+  - m_Path: rig/root/shoe.R
+    m_Weight: 1
+  - m_Path: rig/root/spine
+    m_Weight: 1
+  - m_Path: rig/root/spine/butt.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/butt.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/breast.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/breast.L/breast.L.001
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/breast.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/breast.R/breast.R.001
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/brows_angry
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eye.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eye.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eyelids.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eyelids.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/glasses
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/mouth
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L/f_index.02.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L/f_index.02.L/f_index.03.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L/f_middle.02.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L/f_middle.02.L/f_middle.03.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L/f_pinky.02.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L/f_pinky.02.L/f_pinky.03.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L/f_ring.02.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L/f_ring.02.L/f_ring.03.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L/thumb.02.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L/thumb.02.L/thumb.03.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R/f_index.02.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R/f_index.02.R/f_index.03.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R/f_middle.02.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R/f_middle.02.R/f_middle.03.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R/f_pinky.02.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R/f_pinky.02.R/f_pinky.03.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R/f_ring.02.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R/f_ring.02.R/f_ring.03.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R/thumb.02.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R/thumb.02.R/thumb.03.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L/shin.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L
+    m_Weight: 1
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L
+    m_Weight: 1
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_index.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_middle.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_pinky.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_ring.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_thumb.L
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R/shin.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R
+    m_Weight: 1
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R
+    m_Weight: 1
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_index.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_middle.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_pinky.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_ring.R
+    m_Weight: 0
+  - m_Path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_thumb.R
+    m_Weight: 0
+  - m_Path: rig/spine.IK
+    m_Weight: 0
+  - m_Path: rig/toe.IK.L
+    m_Weight: 0
+  - m_Path: rig/toe.IK.L/toe.IK.Pivot.L
+    m_Weight: 0
+  - m_Path: rig/toe.IK.L/toe.IK.Pivot.L/foot.IK.L
+    m_Weight: 0
+  - m_Path: rig/toe.IK.R
+    m_Weight: 0
+  - m_Path: rig/toe.IK.R/toe.IK.Pivot.R
+    m_Weight: 0
+  - m_Path: rig/toe.IK.R/toe.IK.Pivot.R/foot.IK.R
+    m_Weight: 0
