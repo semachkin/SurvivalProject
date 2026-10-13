@@ -5,39 +5,11 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
 using System;
+using UILabelElements;
+using StringsLocalization;
 
-public class EscapeMenu : MonoBehaviour
+namespace UILabelElements
 {
-    UIDocument document;
-
-    VisualElement background;
-    VisualElement buttons;
-    VisualElement settingsFrame;
-
-    GlobalConfig globalConfig;
-
-    public static bool gamePaused;
-
-    public AudioSource buttonClickSound;
-
-    public string[] languageKeys;
-
-    bool documentVisible;
-
-    void SetVisible(bool visible) 
-    {
-        documentVisible = visible;
-
-        if (visible)
-            document.rootVisualElement.style.display = DisplayStyle.Flex;
-        else
-            document.rootVisualElement.style.display = DisplayStyle.None;
-
-        UnityEngine.Cursor.lockState = CursorLockMode.None;
-    }
-
-    void ButtonClick(ClickEvent evt) => buttonClickSound.Play();
-
     public class LabelElementBase<T> : TextElement
     {
         protected readonly Func<string> _getter;
@@ -68,26 +40,294 @@ public class EscapeMenu : MonoBehaviour
     {
         public SliderText(Slider slider) : base(slider, e => e.label, (e, v) => e.label = v) { }
     }
+}
 
-    void ConnectLocalization(TextElement label, string key) 
+public class EscapeMenu : MonoBehaviour
+{
+    public bool EscapeKeybind = true;
+
+    public static bool gamePaused;
+
+    public AudioSource buttonClickSound;
+
+    public string[] languageKeys;
+
+    public SettingsMenu settingsMenu;
+
+    public Menu[] menus;
+
+    UIDocument document;
+
+    bool _visible;
+    public bool Visible 
     {
-        LocalizedString localizationString = new LocalizedString("UI", key);
-        GameInterface.LocalizedStrings.ConnectLocalization(localizationString, (value) => label.text = value);
+        get => _visible;
+         set 
+        {
+            _visible = value;
+
+            if (Visible)
+                document.rootVisualElement.style.display = DisplayStyle.Flex;
+            else
+                document.rootVisualElement.style.display = DisplayStyle.None;
+
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
+        }
     }
 
-    IEnumerator WaitForKeyPress(System.Action<KeyCode> onKeyDetected) 
+    VisualElement buttons;
+    VisualElement background;
+
+    GlobalConfig globalConfig;
+
+    public enum Menus
     {
-        while (true) 
+        None,
+        Buttons,
+        Settings
+    }
+
+    public Menus lastActiveMenu = Menus.None;
+    public Menus ActiveMenu = Menus.None;
+
+    public void SetActiveMenu(Menus menuEnum)
+    {
+        foreach (Menu menu in menus)
         {
-            foreach (KeyCode key in System.Enum.GetValues(typeof(KeyCode))) 
+            menu.Visible = false;
+        }
+        Menu activeMenu = menuEnum switch 
+        {
+            Menus.Settings => settingsMenu,
+            _ => null
+        };
+
+        buttons.visible = menuEnum == Menus.Buttons;
+
+        Visible = menuEnum != Menus.None;
+
+        if (activeMenu != null)
+        {
+            activeMenu.Visible = true;
+        }
+
+        lastActiveMenu = ActiveMenu;
+        ActiveMenu = menuEnum;
+    }
+
+    static void ConnectLocalization(TextElement label, string key) 
+    {
+        LocalizedString localizationString = new LocalizedString("UI", key);
+        LocalizedStrings.ConnectLocalization(localizationString, (value) => label.text = value);
+    }
+
+    public static void ConnectLocalizations(List<(object Element, string id)> localizations)
+    {
+        foreach (var item in localizations)
+        {
+            if (item.Element is TextElement)
             {
-                if (Input.GetKeyDown(key)) 
-                {
-                    onKeyDetected(key);
-                    yield break;
-                }
+                EscapeMenu.ConnectLocalization(item.Element as TextElement, item.id);
             }
-            yield return null;
+        }
+    }
+
+    public void InitializeAudio(UIDocument document)
+    {
+        document.rootVisualElement.Query<Button>().ToList().ForEach(x => {
+
+            x.RegisterCallback<ClickEvent>(evt => {
+                buttonClickSound.Play();
+            });
+            x.RegisterCallback<MouseEnterEvent>(evt => {
+                
+            });
+            x.RegisterCallback<MouseLeaveEvent>(evt => {
+                
+            });
+        });
+    }
+
+    public class Menu
+    {
+        public EscapeMenu escapeMenu;
+
+        public VisualElement root;
+
+        public VisualElement[] frames;
+
+        public void ShowFrame(int frame)
+        {
+            for (int i = 0; i < frames.Length; i++)
+                frames[i].style.display = i == frame ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public bool Visible
+        {
+            get => root.visible;
+            set => root.visible = value;
+        }
+
+        public Menu(EscapeMenu escapeMenu, VisualElement root, bool initialVisible)
+        {
+            this.escapeMenu = escapeMenu;
+            this.root = root;
+
+            root.visible = initialVisible;
+        }
+    }
+
+    public class SettingsMenu : Menu
+    {
+        DropdownField graphicsLevel;
+        DropdownField language;
+        DropdownField screenMode;
+        DropdownField resolution;
+
+        bool controlsWaitingKey = false;
+
+        IEnumerator WaitForKeyPress(System.Action<KeyCode> onKeyDetected) 
+        {
+            while (true) 
+            {
+                foreach (KeyCode key in System.Enum.GetValues(typeof(KeyCode))) 
+                {
+                    if (Input.GetKeyDown(key)) 
+                    {
+                        onKeyDetected(key);
+                        yield break;
+                    }
+                }
+                yield return null;
+            }
+        }
+
+        void InitializeControls(GlobalConfig globalConfig)
+        {
+            VisualElement controls = frames[1];
+
+            foreach (var field in typeof(GlobalConfig.Controls).GetFields()) 
+            {
+                string name = field.Name;
+                KeyCode key = (KeyCode)field.GetValue(globalConfig.playerSettings.controls);
+                VisualElement buttonFrame = controls.Q($"{name}Button");
+
+                if (buttonFrame == null) continue;
+            
+                Button keyButton = buttonFrame.Q("KeyButton") as Button;
+            
+                keyButton.text = key.ToString();
+                keyButton.RegisterCallback<ClickEvent>(evt => {
+                    if (controlsWaitingKey) return;
+                    controlsWaitingKey = true;
+
+			        escapeMenu.StartCoroutine(WaitForKeyPress(key => {
+                        field.SetValue(globalConfig.playerSettings.controls, key);
+                        keyButton.text = key.ToString();
+                        controlsWaitingKey = false;
+                    }));
+                });
+
+                EscapeMenu.ConnectLocalization(buttonFrame.Q("KeyName") as TextElement, $"{name}_controls");
+            }
+        }
+
+        public SettingsMenu(EscapeMenu escapeMenu, VisualElement root, bool initialVisible = false) : base(escapeMenu, root, initialVisible)
+        {
+            GlobalConfig globalConfig = ResourcesManager.Instance.globalConfig;
+
+            frames = new VisualElement[] 
+            { 
+                root.Q("SettingsView"), 
+                root.Q("ControlsView"), 
+                root.Q("CameraView")
+            };
+
+            root.Q("VideoButton").RegisterCallback<ClickEvent>(evt => ShowFrame(0));
+            root.Q("ControlsButton").RegisterCallback<ClickEvent>(evt => ShowFrame(1));
+            root.Q("CameraButton").RegisterCallback<ClickEvent>(evt => ShowFrame(2));
+
+            InitializeControls(globalConfig);
+
+            root.Q("ApplyButton").RegisterCallback<ClickEvent>(evt => escapeMenu.SetActiveMenu(escapeMenu.lastActiveMenu));
+
+            graphicsLevel = root.Q("GraphicsLevelDropdown") as DropdownField;
+
+            graphicsLevel.choices.Clear();
+            graphicsLevel.choices = new List<string>(QualitySettings.names);
+
+            graphicsLevel.RegisterValueChangedCallback(evt => {
+                globalConfig.playerSettings.quality = graphicsLevel.index;
+            });
+
+            language = root.Q("LanguageDropdown") as DropdownField;
+
+            language.RegisterValueChangedCallback(evt => {
+                string key = escapeMenu.languageKeys[language.index];
+                globalConfig.playerSettings.language = key;
+            });
+
+            screenMode = root.Q("ScreenDropdown") as DropdownField;
+
+            screenMode.RegisterValueChangedCallback(evt => {
+                FullScreenMode mode = screenMode.value switch {
+                    "Fullscreen" => FullScreenMode.FullScreenWindow,
+                    "Windowed" => FullScreenMode.Windowed,
+                    _ => FullScreenMode.ExclusiveFullScreen
+                };
+
+                globalConfig.playerSettings.screenMode = mode;
+            });
+
+            resolution = root.Q("ResolutionDropdown") as DropdownField;
+
+            resolution.choices.Clear();
+            resolution.choices = new List<string>();
+
+            foreach (Resolution res in Screen.resolutions)
+            {
+                if (res.width > 200 && res.height > 200)
+                    resolution.choices.Add(res.ToString());
+            }
+
+            resolution.RegisterValueChangedCallback(evt => {
+                int diff = Screen.resolutions.Length - resolution.choices.Count;
+                Resolution res = Screen.resolutions[resolution.index + diff];
+
+                globalConfig.playerSettings.resolution = new Vector2Int(res.width, res.height);
+            });
+
+            Toggle cameraShakeToggle = root.Q("CameraShakeToggle") as Toggle;
+            Toggle mouseInverseToggle = root.Q("MouseInverseToggle") as Toggle;
+            Slider mouseSensitivitySlider = root.Q("MouseSensitivitySlider") as Slider;
+
+            cameraShakeToggle.RegisterValueChangedCallback(evt => {
+                globalConfig.cameraConfig.cameraShake = cameraShakeToggle.value;
+            });
+            mouseInverseToggle.RegisterValueChangedCallback(evt => {
+                globalConfig.cameraConfig.mouseInverse = mouseInverseToggle.value;
+            });
+            mouseSensitivitySlider.RegisterValueChangedCallback(evt => {
+                globalConfig.cameraConfig.mouseSensitivity = mouseSensitivitySlider.value;
+            });
+
+            cameraShakeToggle.value = globalConfig.cameraConfig.cameraShake;
+            mouseInverseToggle.value = globalConfig.cameraConfig.mouseInverse;
+            mouseSensitivitySlider.value = globalConfig.cameraConfig.mouseSensitivity;
+
+            EscapeMenu.ConnectLocalizations(new List<(object Element, string id)> {
+                (root.Q("ApplyButton") , "apply"),
+                (new DropDownText(graphicsLevel), "graphics"),
+                (new DropDownText(language), "language"),
+                (new DropDownText(screenMode), "fullscreen"),
+                (new DropDownText(resolution), "resolution"),
+                (root.Q("ControlsButton"), "controls_button"),
+                (root.Q("CameraButton"), "camera_settings_button"),
+                (root.Q("VideoButton"), "video_settings_button"),
+                (new ToggleText(cameraShakeToggle), "camera_shake"),
+                (new ToggleText(mouseInverseToggle), "mouse_inverse"),
+                (new SliderText(mouseSensitivitySlider), "mouse_sensitivity")
+            });
         }
     }
 
@@ -97,156 +337,45 @@ public class EscapeMenu : MonoBehaviour
 
         background = document.rootVisualElement.Q("Background");
         buttons = background.Q("Buttons");
-        settingsFrame = background.Q("SettingsFrame");
 
-        VisualElement[] settingsFrames = new VisualElement[] { 
-            settingsFrame.Q("SettingsView"), settingsFrame.Q("ControlsView"), settingsFrame.Q("CameraView")
-        };
+        settingsMenu = new SettingsMenu(this, background.Q("SettingsFrame"));
 
-        void ShowSettingsFrame(int frame)
-        {
-            for (int i = 0; i < settingsFrames.Length; i++)
-                settingsFrames[i].style.display = i == frame ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-
-        settingsFrame.visible = false;
-
-        document.rootVisualElement.Query<Button>().ToList().ForEach(x => {
-            x.RegisterCallback<ClickEvent>(ButtonClick);
-        });
+        InitializeAudio(document);
 
         buttons.Q("Resume").RegisterCallback<ClickEvent>(evt => {
-            SetVisible(false);
+            Visible = false;
             Pause(false);
         });
-        buttons.Q("Settings").RegisterCallback<ClickEvent>(evt => {
-            buttons.visible = false;
-            settingsFrame.visible = true;
+
+        buttons.Q("Settings").RegisterCallback<ClickEvent>(evt => SetActiveMenu(Menus.Settings));
+  
+        EscapeMenu.ConnectLocalizations(new List<(object Element, string id)> {
+            (buttons.Q("Resume"), "resume"),
+            (buttons.Q("Settings"), "settings"),
         });
 
-        settingsFrame.Q("ApplyButton").RegisterCallback<ClickEvent>(evt => {
-            buttons.visible = true;
-            settingsFrame.visible = false;
-        });
-        settingsFrame.Q("VideoButton").RegisterCallback<ClickEvent>(evt => ShowSettingsFrame(0));
-        settingsFrame.Q("ControlsButton").RegisterCallback<ClickEvent>(evt => ShowSettingsFrame(1));
-        settingsFrame.Q("CameraButton").RegisterCallback<ClickEvent>(evt => ShowSettingsFrame(2));
-
-        DropdownField graphicsLevel = settingsFrame.Q("GraphicsLevelDropdown") as DropdownField;
-        DropdownField language = settingsFrame.Q("LanguageDropdown") as DropdownField;
-        DropdownField screenMode = settingsFrame.Q("ScreenDropdown") as DropdownField;
-        DropdownField resolution = settingsFrame.Q("ResolutionDropdown") as DropdownField;
-
-        graphicsLevel.choices.Clear();
-        graphicsLevel.choices = new List<string>(QualitySettings.names);
-
-        graphicsLevel.RegisterValueChangedCallback(evt => {
-            globalConfig.playerSettings.quality = graphicsLevel.index;
-        });
-        language.RegisterValueChangedCallback(evt => {
-            string key = languageKeys[language.index];
-            globalConfig.playerSettings.language = key;
-        });
-
-        screenMode.RegisterValueChangedCallback(evt => {
-            FullScreenMode mode = screenMode.value switch {
-                "Fullscreen" => FullScreenMode.FullScreenWindow,
-                "Windowed" => FullScreenMode.Windowed,
-                _ => FullScreenMode.ExclusiveFullScreen
-            };
-
-            globalConfig.playerSettings.screenMode = mode;
-        });
-
-        resolution.choices.Clear();
-        resolution.choices = new List<string>();
-
-        foreach (Resolution res in Screen.resolutions)
+        menus = new Menu[]
         {
-            if (res.width > 200 && res.height > 200)
-                resolution.choices.Add(res.ToString());
-        }
-
-        resolution.RegisterValueChangedCallback(evt => {
-            int diff = Screen.resolutions.Length - resolution.choices.Count;
-            Resolution res = Screen.resolutions[resolution.index + diff];
-
-            globalConfig.playerSettings.resolution = new Vector2Int(res.width, res.height);
-        });
-
-        graphicsLevel.index = globalConfig.playerSettings.quality;
-		language.index = Array.IndexOf(languageKeys, globalConfig.playerSettings.language);
-
-        resolution.index = resolution.choices.Count - 1;
-
-        bool waitingKey = false;
-
-        foreach (var field in typeof(GlobalConfig.Controls).GetFields()) 
-        {
-            string name = field.Name;
-            KeyCode key = (KeyCode)field.GetValue(globalConfig.playerSettings.controls);
-            VisualElement buttonFrame = settingsFrames[1].Q($"{name}Button");
-
-            if (buttonFrame == null) continue;
-
-            Button keyButton = buttonFrame.Q("KeyButton") as Button;
-
-            ConnectLocalization(buttonFrame.Q("KeyName") as Label, $"{name}_controls");
-            
-            keyButton.text = key.ToString();
-            keyButton.RegisterCallback<ClickEvent>(evt => {
-                if (waitingKey) return;
-                waitingKey = true;
-			    StartCoroutine(WaitForKeyPress(key => {
-                    field.SetValue(globalConfig.playerSettings.controls, key);
-                    keyButton.text = key.ToString();
-                    waitingKey = false;
-                }));
-            });
-        }
-
-        Toggle cameraShakeToggle = settingsFrame.Q("CameraShakeToggle") as Toggle;
-        Toggle mouseInverseToggle = settingsFrame.Q("MouseInverseToggle") as Toggle;
-        Slider mouseSensitivitySlider = settingsFrame.Q("MouseSensitivitySlider") as Slider;
-
-        cameraShakeToggle.RegisterValueChangedCallback(evt => {
-            globalConfig.cameraConfig.cameraShake = cameraShakeToggle.value;
-        });
-        mouseInverseToggle.RegisterValueChangedCallback(evt => {
-            globalConfig.cameraConfig.mouseInverse = mouseInverseToggle.value;
-        });
-        mouseSensitivitySlider.RegisterValueChangedCallback(evt => {
-            globalConfig.cameraConfig.mouseSensitivity = mouseSensitivitySlider.value;
-        });
-
-        cameraShakeToggle.value = globalConfig.cameraConfig.cameraShake;
-        mouseInverseToggle.value = globalConfig.cameraConfig.mouseInverse;
-        mouseSensitivitySlider.value = globalConfig.cameraConfig.mouseSensitivity;
-
-        ConnectLocalization(buttons.Q("Resume") as Button, "resume");
-        ConnectLocalization(buttons.Q("Settings") as Button, "settings");
-        ConnectLocalization(settingsFrame.Q("ApplyButton") as Button, "apply");
-        ConnectLocalization(new DropDownText(graphicsLevel), "graphics");
-        ConnectLocalization(new DropDownText(language), "language");
-        ConnectLocalization(new DropDownText(screenMode), "fullscreen");
-        ConnectLocalization(new DropDownText(resolution), "resolution");
-        ConnectLocalization(settingsFrame.Q("ControlsButton") as Button, "controls_button");
-        ConnectLocalization(settingsFrame.Q("CameraButton") as Button, "camera_settings_button");
-        ConnectLocalization(settingsFrame.Q("VideoButton") as Button, "video_settings_button");
-        ConnectLocalization(new ToggleText(cameraShakeToggle), "camera_shake");
-        ConnectLocalization(new ToggleText(mouseInverseToggle), "mouse_inverse");
-        ConnectLocalization(new SliderText(mouseSensitivitySlider), "mouse_sensitivity");
-
-        SetVisible(false);
+            settingsMenu
+        };
     }
+
+    float lastTimeScale;
 
     public void Pause(bool paused) 
     {
+        if (!gamePaused && paused)
+        {
+            lastTimeScale = Time.timeScale;
+        }
+        else if (gamePaused == paused)
+        {
+            return;
+        }
+
+        Time.timeScale = paused ? 0 : lastTimeScale;
+
         gamePaused = paused;
-        if (gamePaused)
-            Time.timeScale = 0;
-        else
-            Time.timeScale = 1;
     }
 
     void Awake()
@@ -255,14 +384,22 @@ public class EscapeMenu : MonoBehaviour
 
         InitializeDocument();
 
+        Visible = false;
         gamePaused = false;
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) 
+        if (EscapeKeybind && Input.GetKeyDown(KeyCode.Escape)) 
         {
-            SetVisible(!documentVisible);
+            if (Visible)
+            {
+                SetActiveMenu(Menus.None);
+            }
+            else
+            {
+                SetActiveMenu(Menus.Buttons);
+            }
             Pause(!gamePaused);
         }
     }

@@ -18,18 +18,18 @@
     border-right-width: 1px;
     border-bottom-width: 1px;
     border-left-width: 1px;
-    border-top-left-radius: 1px;
-    border-top-right-radius: 1px;
-    border-bottom-right-radius: 1px;
-    border-bottom-left-radius: 1px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
     background-color: rgba(0, 0, 0, 0.61);
     font-size: 150%;
     transition-duration: 0.2s;
     scale: 1 1;
-    border-left-color: rgba(235, 235, 235, 0.43);
-    border-right-color: rgba(235, 235, 235, 0.43);
-    border-top-color: rgba(235, 235, 235, 0.43);
-    border-bottom-color: rgba(235, 235, 235, 0.43);
+    border-left-color: rgba(235, 235, 235, 0);
+    border-right-color: rgba(235, 235, 235, 0);
+    border-top-color: rgba(235, 235, 235, 0);
+    border-bottom-color: rgba(235, 235, 235, 0);
     margin-top: 5px;
     margin-right: 5px;
     margin-bottom: 5px;
@@ -120,4 +120,21 @@
 .interfacecolor .unity-toggle__checkmark {
     background-color: rgba(0, 0, 0, 0.49);
     -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.mainmenubutton {
+    font-size: 30px;
+    -unity-text-align: upper-left;
+    -unity-font-style: normal;
+    width: 100%;
+    align-self: flex-end;
+    transition-property: all;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+}
+
+.mainmenubutton:hover {
+    text-overflow: clip;
+    width: 110%;
 }

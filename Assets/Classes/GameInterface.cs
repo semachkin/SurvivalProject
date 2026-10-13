@@ -6,8 +6,47 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Tables;
+using StringsLocalization;
 
 #nullable enable annotations
+
+namespace StringsLocalization
+{
+    public class LocalizedStrings
+    {
+        Dictionary<string, Dictionary<string, LocalizedString>> localisations;
+
+        public LocalizedString GetLocalisation(string group, string id)
+        {
+            if (!localisations.ContainsKey(group))
+            {
+                localisations[group] = new Dictionary<string, LocalizedString>();
+            }
+            Dictionary<string, LocalizedString> dict = localisations[group];
+
+            if (!dict.ContainsKey(id))
+            {
+                dict[id] = new LocalizedString(group, id);
+            }
+            return dict[id];
+        }
+
+        public LocalizedString GetItemLocalisation(string itemId) => GetLocalisation("Items", itemId);
+
+        public static LocalizedString.ChangeHandler ConnectLocalization(LocalizedString localized, LocalizedString.ChangeHandler handler)
+        {
+            localized.StringChanged += handler;
+            handler(localized.GetLocalizedString());
+
+            return handler;
+        }
+
+        public LocalizedStrings()
+        {
+            this.localisations = new Dictionary<string, Dictionary<string, LocalizedString>>();
+        }
+    }
+}
 
 public class GameInterface : MonoBehaviour
 {
@@ -109,41 +148,6 @@ public class GameInterface : MonoBehaviour
             this.element = element;
             this.onOpen = onOpen;
             this.onClose = onClose;
-        }
-    }
-
-    public class LocalizedStrings
-    {
-        Dictionary<string, Dictionary<string, LocalizedString>> localisations;
-
-        public LocalizedString GetLocalisation(string group, string id)
-        {
-            if (!localisations.ContainsKey(group))
-            {
-                localisations[group] = new Dictionary<string, LocalizedString>();
-            }
-            Dictionary<string, LocalizedString> dict = localisations[group];
-
-            if (!dict.ContainsKey(id))
-            {
-                dict[id] = new LocalizedString(group, id);
-            }
-            return dict[id];
-        }
-
-        public LocalizedString GetItemLocalisation(string itemId) => GetLocalisation("Items", itemId);
-
-        public static LocalizedString.ChangeHandler ConnectLocalization(LocalizedString localized, LocalizedString.ChangeHandler handler)
-        {
-            localized.StringChanged += handler;
-            handler(localized.GetLocalizedString());
-
-            return handler;
-        }
-
-        public LocalizedStrings()
-        {
-            this.localisations = new Dictionary<string, Dictionary<string, LocalizedString>>();
         }
     }
 

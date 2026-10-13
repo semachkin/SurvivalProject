@@ -8,10 +8,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Skybox
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: eb47111307cae574295425a9d6e5bf0f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _STARS_ON
   - _SUNDISK_HIGH_QUALITY
   m_InvalidKeywords:
   - _MAPPING_LATITUDE_LONGITUDE_LAYOUT
@@ -69,6 +70,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MoonMap:
+        m_Texture: {fileID: 2800000, guid: 40c2fcba32623d7448a943c3d2e3e4b1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -91,12 +96,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AtmosphereThickness: 0.9
+    - _AtmosphereThickness: 0.77
     - _BumpScale: 1
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
-    - _Exposure: 1.35
+    - _Exponent: 0.37
+    - _Exposure: 0.97
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
@@ -106,21 +112,42 @@ Material:
     - _Metallic: 0
     - _MirrorOnBack: 0
     - _Mode: 0
+    - _MoonGlowSize: 0.109
+    - _MoonGlowStrength: 0.3
+    - _MoonSize: 0.105
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _RayCount: 4
     - _Rotation: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
+    - _SpikeCount: 5
+    - _SpikeLength: 0.13
+    - _SpikeMaxStrength: 0.56
+    - _SpikeMinStrength: 0
+    - _SpikeSharpness: 1
+    - _SpikeStrength: 0.55
     - _SrcBlend: 1
+    - _Stars: 1
+    - _StarsDensity: 0.91
+    - _SunAngularRadius: 0.89
     - _SunDisk: 2
-    - _SunSize: 0.07
-    - _SunSizeConvergence: 4.3
+    - _SunEdgeSoftness: 0.06
+    - _SunGlowSize: 649
+    - _SunGlowStrength: 1.21
+    - _SunRadius: 0.013
+    - _SunSize: 0.04
+    - _SunSizeConvergence: 4.07
+    - _SunSoftness: 0.027
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _GroundColor: {r: 0.23529412, g: 0.54901963, b: 0.8117647, a: 1}
-    - _SkyTint: {r: 0.15895337, g: 0.5120557, b: 0.7169812, a: 1}
+    - _GroundColor: {r: 0.46226418, g: 0.46226418, b: 0.46226418, a: 1}
+    - _HorizontalColor: {r: 0.19023676, g: 0.74118555, b: 0.8962264, a: 1}
+    - _SkyColor: {r: 0.41411534, g: 0.48318958, b: 0.6226415, a: 1}
+    - _SkyTint: {r: 1, g: 1, b: 1, a: 1}
+    - _SunColor: {r: 1, g: 0.88802296, b: 0.7028302, a: 1}
     - _Tint: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
   m_BuildTextureStacks: []

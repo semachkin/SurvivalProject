@@ -93,7 +93,7 @@ Material:
     - _NormalFactor: 0.77
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RoughnessIntensity: 2.49
+    - _RoughnessIntensity: 1.54
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
