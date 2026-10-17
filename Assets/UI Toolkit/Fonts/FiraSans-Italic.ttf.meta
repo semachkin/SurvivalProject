@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fd0f5d26dda5883499b78104f9b5a12e
+guid: cbfd600342dd5cc49a240043bd5ea4b3
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Segoe Print
+  - Fira Sans
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

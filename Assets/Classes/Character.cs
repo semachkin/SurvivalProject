@@ -401,7 +401,9 @@ public class Character : MonoBehaviour
         public void ApplyAll()
         {
             foreach (var kvp in dictionary)
+            {
                 ApplyShape(kvp.Key);
+            }
         }
 
         public override void OnAfterDeserialize()
@@ -668,9 +670,13 @@ public class Character : MonoBehaviour
                 BodySliderBones bones = new BodySliderBones(boneTrees, sliderBoneTree.mapping, sliderBoneTree.range);
 
                 if (sliderBoneTree.type == SliderType.Body)
-                    description.bodySliders.boneTrees[sliderBoneTree.sliderName] = bones;
+                {
+                    description.bodySliders.boneTrees.Add(sliderBoneTree.sliderName, bones);
+                }
                 else
-                    description.headSliders.boneTrees[sliderBoneTree.sliderName] = bones;
+                {
+                    description.headSliders.boneTrees.Add(sliderBoneTree.sliderName, bones);
+                }
             }
 
             characterSounds = new CharacterSounds(Instantiate(ResourcesManager.Instance.characterSounds, transform).transform);
@@ -777,11 +783,11 @@ public class Character : MonoBehaviour
 
             character.characterComponents = new CharacterComponents(characterModel.transform, character);
 
-            character.description.ApplySliders();
-
             character.Initialize();
 
             character.UpdateHairStyle();
+
+            character.description.ApplySliders();
 
             return character;
         }
@@ -840,19 +846,18 @@ public class Character : MonoBehaviour
                     if (opHandle.Status == AsyncOperationStatus.Succeeded)
                     {
                         GameObject obj = Instantiate(opHandle.Result, transform);
-                                                
+
                         equipmentObject.obj = obj;
 
                         LinkEquipmentToRig(obj.GetComponent<SkinnedMeshRenderer>());
 
                         description.bodySliders.SetBoneTreeModifiers(clothObject.boneTreeModifiers, true);
+                        description.bodySliders.ApplyAll();
                     }
                 };
             }
             else if (inventory.equipmentObjects.TryGetValue(id, out EquipmentObject equipmentObject))
             {
-                print($"Unload {equipmentObject.obj}");
-
                 ResourcesManager.Instance.ClothObjects.TryGetValue(id, out ClothObject clothObject);
 
                 description.bodySliders.SetBoneTreeModifiers(clothObject.boneTreeModifiers, false);

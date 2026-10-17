@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1559193917310553615}
   - component: {fileID: 4900880077203828530}
+  - component: {fileID: 8303959151596773207}
   m_Layer: 0
   m_Name: Bra
   m_TagString: Untagged
@@ -179,3 +180,47 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.000004615402, y: 0.015347319, z: 0.0011105387}
     m_Extent: {x: 0.0024683785, y: 0.0017885529, z: 0.0020862515}
   m_DirtyAABB: 0
+--- !u!114 &8303959151596773207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7831251602031786325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41ff94afb49474742a3ca3eb9b52156c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AlwaysUpdate: 0
+  shapeKeys:
+    keys:
+    - Boobs
+    values:
+    - range:
+        Min: 0
+        Max: 3
+      value: 0
+      drivedValue: 0
+      appliedValue: 0
+      driver: 1
+      mapping: 0
+      drivedShapeKeys:
+      - key: Boobs_Big
+        value: 0
+        driverRange:
+          Min: 1
+          Max: 3
+        range:
+          Min: 0
+          Max: 2
+        mapping: 0
+      - key: Boobs_Small
+        value: 0
+        driverRange:
+          Min: 0
+          Max: 1
+        range:
+          Min: 0
+          Max: 1
+        mapping: 1

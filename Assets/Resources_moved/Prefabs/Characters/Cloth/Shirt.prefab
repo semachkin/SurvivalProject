@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 111717530964001146}
   - component: {fileID: 4418829650173697598}
+  - component: {fileID: -3038171897467500723}
   m_Layer: 0
   m_Name: Shirt
   m_TagString: Untagged
@@ -195,3 +196,181 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.0000021130545, y: 0.012966592, z: 0.0002851655}
     m_Extent: {x: 0.0038152714, y: 0.004608983, z: 0.003308542}
   m_DirtyAABB: 0
+--- !u!114 &-3038171897467500723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6546117401077791927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41ff94afb49474742a3ca3eb9b52156c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AlwaysUpdate: 0
+  shapeKeys:
+    keys:
+    - Boobs
+    - Butt
+    - Thighs
+    - Hips_Size
+    - Hips_Bone
+    - Legs_Spread
+    - Inner_Thigh
+    - Ass_Apple
+    - Pregnant
+    values:
+    - range:
+        Min: 0
+        Max: 3
+      value: 0.35
+      drivedValue: 0
+      appliedValue: 0.35
+      driver: 1
+      mapping: 0
+      drivedShapeKeys:
+      - key: Boobs_Big
+        value: 0.049999952
+        driverRange:
+          Min: 1
+          Max: 3
+        range:
+          Min: 0
+          Max: 2
+        mapping: 0
+      - key: Boobs_Small
+        value: 0
+        driverRange:
+          Min: 0
+          Max: 1
+        range:
+          Min: 0
+          Max: 1
+        mapping: 1
+      - key: Buttons_Big1
+        value: 0
+        driverRange:
+          Min: 1
+          Max: 2
+        range:
+          Min: 0
+          Max: 1
+        mapping: 0
+      - key: Buttons_Big2
+        value: 0
+        driverRange:
+          Min: 2
+          Max: 3
+        range:
+          Min: 0
+          Max: 1
+        mapping: 0
+    - range:
+        Min: 0
+        Max: 3
+      value: 0.33
+      drivedValue: 0
+      appliedValue: 0.33
+      driver: 1
+      mapping: 0
+      drivedShapeKeys:
+      - key: Butt_Big
+        value: 0
+        driverRange:
+          Min: 1
+          Max: 3
+        range:
+          Min: 0
+          Max: 2
+        mapping: 0
+      - key: Butt_Small
+        value: 0.00999999
+        driverRange:
+          Min: 0
+          Max: 1
+        range:
+          Min: 0
+          Max: 1
+        mapping: 1
+    - range:
+        Min: 0.5
+        Max: 2.5
+      value: 0.25
+      drivedValue: 0
+      appliedValue: 0.25
+      driver: 1
+      mapping: 0
+      drivedShapeKeys:
+      - key: Thighs_Big
+        value: 0
+        driverRange:
+          Min: 1
+          Max: 2.5
+        range:
+          Min: 0
+          Max: 1.5
+        mapping: 0
+      - key: Thighs_Small
+        value: 0
+        driverRange:
+          Min: 0
+          Max: 1
+        range:
+          Min: 0
+          Max: 1
+        mapping: 1
+    - range:
+        Min: -1
+        Max: 0.5
+      value: 0.66
+      drivedValue: 0
+      appliedValue: 0.66
+      driver: 0
+      mapping: 0
+      drivedShapeKeys: []
+    - range:
+        Min: -0.5
+        Max: 0.5
+      value: 0.5
+      drivedValue: 0
+      appliedValue: 0.5
+      driver: 0
+      mapping: 0
+      drivedShapeKeys: []
+    - range:
+        Min: 0
+        Max: 1
+      value: 0
+      drivedValue: 0
+      appliedValue: 0
+      driver: 0
+      mapping: 0
+      drivedShapeKeys: []
+    - range:
+        Min: 0
+        Max: 1
+      value: 0
+      drivedValue: 0
+      appliedValue: 0
+      driver: 0
+      mapping: 0
+      drivedShapeKeys: []
+    - range:
+        Min: 0
+        Max: 1
+      value: 0
+      drivedValue: 0
+      appliedValue: 0
+      driver: 0
+      mapping: 0
+      drivedShapeKeys: []
+    - range:
+        Min: 0
+        Max: 1
+      value: 0
+      drivedValue: 0
+      appliedValue: 0
+      driver: 0
+      mapping: 0
+      drivedShapeKeys: []

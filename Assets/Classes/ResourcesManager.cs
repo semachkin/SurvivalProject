@@ -135,6 +135,12 @@ public class ResourcesManager : MonoBehaviour
         public AudioClip[] clips;
     }
 
+    [System.Serializable]
+    public class UISounds
+    {
+        public AudioSource click;
+    }
+
     public GlobalConfig globalConfig;
     public StatsConfig statsConfig;
 
@@ -151,6 +157,8 @@ public class ResourcesManager : MonoBehaviour
     public Dictionary<CraftRecipe.CraftType, List<CraftRecipe>> CraftRecipes = new();
 
     public SyncDictionary<ObjectMaterial.Material, SoundClips> FootstepsAudioClips;
+
+    public UISounds uiSounds;
 
     public SoundClips WaterSplashSounds;
     

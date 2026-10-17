@@ -8,32 +8,42 @@ using System;
 using UILabelElements;
 using StringsLocalization;
 
-public class MainMenu : MonoBehaviour
+public class MainMenu : UIMenuParent
 {
-    public EscapeMenu escapeMenu;
-
-    UIDocument document;
-
     void InitializeDocument()
     {
-        document = GetComponent<UIDocument>();
-
-        escapeMenu.InitializeAudio(document);
-
         VisualElement buttons = document.rootVisualElement.Q("buttons");
 
         Button newgameButton = buttons.Q("newgame") as Button;
         Button resumeButton = buttons.Q("resume") as Button;
         Button settingsButton = buttons.Q("settings") as Button;
 
+        EscapeMenu escapeMenu = EscapeMenu.Instance;
+
+        escapeMenu.MenuCloseEvent += (menu, initiator) => {
+            if (menu == EscapeMenu.Menus.Settings && (initiator as MainMenu) == this)
+            {
+                buttons.visible = true;
+            }
+        };
+
         settingsButton.RegisterCallback<ClickEvent>(evt => {
             buttons.visible = false;
-            escapeMenu.SetActiveMenu(EscapeMenu.Menus.Settings);
+
+            escapeMenu.SetActiveMenu(EscapeMenu.Menus.Settings, this);
+        });
+
+        newgameButton.RegisterCallback<ClickEvent>(evt => {
+            buttons.visible = false;
+
+            CharacterEditor.Instance.CreateEditSession();
         });
     }
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         InitializeDocument();
     }
 }

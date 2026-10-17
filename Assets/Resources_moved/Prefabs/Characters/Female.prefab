@@ -196,15 +196,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.2897847
+      value: 3.0149832
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6300001
+      value: 0.6299999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.3567886
+      value: 2.132662
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_LocalRotation.w
@@ -284,7 +284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_BlendShapeWeights.Array.data[0]
-      value: 98
+      value: 4.999995
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_BlendShapeWeights.Array.data[1]
@@ -441,14 +441,14 @@ MonoBehaviour:
     - range:
         Min: 0
         Max: 3
-      value: 0.33
+      value: 0.35
       drivedValue: 0
-      appliedValue: 0.33
+      appliedValue: 0.35
       driver: 1
       mapping: 0
       drivedShapeKeys:
       - key: Boobs_Big
-        value: 0
+        value: 0.049999952
         driverRange:
           Min: 1
           Max: 3
@@ -457,7 +457,7 @@ MonoBehaviour:
           Max: 2
         mapping: 0
       - key: Boobs_Small
-        value: 0.00999999
+        value: 0
         driverRange:
           Min: 0
           Max: 1
@@ -657,14 +657,14 @@ MonoBehaviour:
       colors: []
   sliderBoneTrees:
   - type: 1
-    mapping: 1
+    mapping: 0
     range:
       Min: 0
       Max: 1
     sliderName: Boobs
     tag: Boobs
   - type: 1
-    mapping: 1
+    mapping: 0
     range:
       Min: 0
       Max: 1

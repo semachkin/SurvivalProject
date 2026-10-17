@@ -1,9 +1,10 @@
 DropdownField:enabled .unity-text-element.unity-label.unity-base-field__label.unity-base-popup-field__label.unity-popup-field__label {
-    color: var(--grey-2);
+    color: rgb(255, 255, 255);
 }
 
 DropdownField:enabled .unity-base-field__input.unity-base-popup-field__input.unity-popup-field__input {
     border-color: var(--highlight-low);
+    background-color: rgba(236, 236, 236, 0.25);
 }
 
 .unity-toggle__input {

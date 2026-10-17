@@ -40,45 +40,58 @@ namespace UILabelElements
     {
         public SliderText(Slider slider) : base(slider, e => e.label, (e, v) => e.label = v) { }
     }
+
+    public class UIMenuParent : MonoBehaviour
+    {
+        [HideInInspector]
+        public GlobalConfig globalConfig;
+        [HideInInspector]
+        public UIDocument document;
+
+        bool _visible;
+        public bool Visible 
+        {
+            get => _visible;
+            set 
+            {
+                _visible = value;
+
+                if (Visible)
+                    document.rootVisualElement.style.display = DisplayStyle.Flex;
+                else
+                    document.rootVisualElement.style.display = DisplayStyle.None;
+
+                UnityEngine.Cursor.lockState = CursorLockMode.None;
+            }
+        }
+
+        protected virtual void Awake()
+        {
+            document = GetComponent<UIDocument>();
+
+            globalConfig = ResourcesManager.Instance.globalConfig;
+
+            EscapeMenu.InitializeAudio(document);
+        }
+    }
 }
 
-public class EscapeMenu : MonoBehaviour
+public class EscapeMenu : UIMenuParent
 {
+    public static EscapeMenu Instance;
+
     public bool EscapeKeybind = true;
 
     public static bool gamePaused;
-
-    public AudioSource buttonClickSound;
 
     public string[] languageKeys;
 
     public SettingsMenu settingsMenu;
 
-    public Menu[] menus;
-
-    UIDocument document;
-
-    bool _visible;
-    public bool Visible 
-    {
-        get => _visible;
-         set 
-        {
-            _visible = value;
-
-            if (Visible)
-                document.rootVisualElement.style.display = DisplayStyle.Flex;
-            else
-                document.rootVisualElement.style.display = DisplayStyle.None;
-
-            UnityEngine.Cursor.lockState = CursorLockMode.None;
-        }
-    }
-
     VisualElement buttons;
     VisualElement background;
 
-    GlobalConfig globalConfig;
+    public Menu[] menus;
 
     public enum Menus
     {
@@ -87,11 +100,18 @@ public class EscapeMenu : MonoBehaviour
         Settings
     }
 
+    public object activeMenuInitiator;
     public Menus lastActiveMenu = Menus.None;
     public Menus ActiveMenu = Menus.None;
 
-    public void SetActiveMenu(Menus menuEnum)
+    public delegate void MenuDelegate(Menus menu, object initiator);
+
+    public event MenuDelegate MenuCloseEvent;
+
+    public void SetActiveMenu(Menus menuEnum, object initiator = null)
     {
+        MenuCloseEvent?.Invoke(ActiveMenu, activeMenuInitiator);
+
         foreach (Menu menu in menus)
         {
             menu.Visible = false;
@@ -111,6 +131,7 @@ public class EscapeMenu : MonoBehaviour
             activeMenu.Visible = true;
         }
 
+        activeMenuInitiator = initiator;
         lastActiveMenu = ActiveMenu;
         ActiveMenu = menuEnum;
     }
@@ -132,12 +153,14 @@ public class EscapeMenu : MonoBehaviour
         }
     }
 
-    public void InitializeAudio(UIDocument document)
+    public static void InitializeAudio(UIDocument document)
     {
+        ResourcesManager.UISounds sounds = ResourcesManager.Instance.uiSounds;
+
         document.rootVisualElement.Query<Button>().ToList().ForEach(x => {
 
             x.RegisterCallback<ClickEvent>(evt => {
-                buttonClickSound.Play();
+                sounds.click.Play();
             });
             x.RegisterCallback<MouseEnterEvent>(evt => {
                 
@@ -333,14 +356,10 @@ public class EscapeMenu : MonoBehaviour
 
     void InitializeDocument() 
     {
-        document = GetComponent<UIDocument>();
-
         background = document.rootVisualElement.Q("Background");
         buttons = background.Q("Buttons");
 
         settingsMenu = new SettingsMenu(this, background.Q("SettingsFrame"));
-
-        InitializeAudio(document);
 
         buttons.Q("Resume").RegisterCallback<ClickEvent>(evt => {
             Visible = false;
@@ -378,9 +397,11 @@ public class EscapeMenu : MonoBehaviour
         gamePaused = paused;
     }
 
-    void Awake()
+    protected override void Awake()
     {
-        globalConfig = ResourcesManager.Instance.globalConfig;
+        base.Awake();
+
+        EscapeMenu.Instance = this;
 
         InitializeDocument();
 

@@ -134,6 +134,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: ResourcesManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5848130133989222039, guid: 441836db251345a49bbed1327699c0ca, type: 3}
+      propertyPath: uiSounds.click
+      value: 
+      objectReference: {fileID: 1518396105}
+    - target: {fileID: 5848130133989222039, guid: 441836db251345a49bbed1327699c0ca, type: 3}
+      propertyPath: uiSounds.clips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5848130133989222039, guid: 441836db251345a49bbed1327699c0ca, type: 3}
+      propertyPath: uiSounds.clips.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: 9a44fa3b837c6fc44b02c56bca4fbac3, type: 3}
     - target: {fileID: 7522496638856473028, guid: 441836db251345a49bbed1327699c0ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -343,11 +355,104 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b338d0e00bef8d4dab5214800e9c674, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skybox: {fileID: 2100000, guid: 371ecd1d087b7da4ebc61a43f12298f1, type: 2}
+  Sun: {fileID: 0}
+  Moon: {fileID: 0}
   sunTime: 12
   nightTime: 12
+  lightFadeTime: 0
+  maxSunIntensity: 0
+  maxMoonIntensity: 0
+  daySkyColor: {r: 0, g: 0, b: 0, a: 0}
+  nightSkyColor: {r: 0, g: 0, b: 0, a: 0}
+  dayEquatorColor: {r: 0, g: 0, b: 0, a: 0}
+  nightEquatorColor: {r: 0, g: 0, b: 0, a: 0}
   localTime: 0
   timeSpeed: 1
+  sunAngle: 0
+  isDay: 1
+--- !u!1 &1371545897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1371545898}
+  - component: {fileID: 1371545900}
+  - component: {fileID: 1371545899}
+  m_Layer: 0
+  m_Name: CharacterEditor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1371545898
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371545897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1400803572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1371545899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371545897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6d5d53b9f39884b82cea2b9dcf6f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  globalConfig: {fileID: 0}
+  document: {fileID: 0}
+  defaultCharacter:
+    inventory:
+      items: []
+      equipment: []
+      hotbar: []
+    stats:
+      health: 0
+      level: 0
+    description:
+      gender: 1
+      race: 1
+      bodySliders:
+        keys: []
+        values: []
+      headSliders:
+        keys: []
+        values: []
+      hairStyle: 
+      hairColor:
+        colors: []
+--- !u!114 &1371545900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371545897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: ba9fce74391fc0e4792aa51f22006441, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 07783b8011db1184fb7f2cdd33e59c5c, type: 3}
+  m_SortingOrder: 3
 --- !u!1 &1400803571
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,6 +484,7 @@ Transform:
   m_Children:
   - {fileID: 1958406120}
   - {fileID: 1560541801}
+  - {fileID: 1371545898}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &1518396105 stripped
@@ -402,6 +508,8 @@ GameObject:
   - component: {fileID: 1683179805}
   - component: {fileID: 1683179804}
   - component: {fileID: 1683179803}
+  - component: {fileID: 1683179807}
+  - component: {fileID: 1683179806}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -483,6 +591,96 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1683179806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683179802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e99cd4c6c72899a439133fe0f85a23fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Zoom: 0
+  cameraConfig:
+    constConfig:
+      maxRadius: 0
+      minRadius: 0
+      runZoom: 0
+      thirdCameraOffset: {x: 0, y: 0, z: 0}
+      zoomSpeed: 0
+      shakeForce: 0
+      shakeSideFactor: 0
+      shakeSpeed: 0
+    mouseSensitivity: 0
+    scrollSensitivity: 0
+    mouseInverse: 0
+    cameraShake: 0
+  playerCharacterSerialized:
+    inventory:
+      items: []
+      equipment: []
+      hotbar: []
+    stats:
+      health: 0
+      level: 0
+    description:
+      gender: 0
+      race: 0
+      bodySliders:
+        keys: []
+        values: []
+      headSliders:
+        keys: []
+        values: []
+      hairStyle: 
+      hairColor:
+        colors: []
+  waterPanel: {fileID: 0}
+  SwitchKeys: 
+  TeleportKeys: 
+--- !u!114 &1683179807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683179802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4eeb8bcf0f4b343a0e10e950c671c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boost: 3.5
+  positionLerpTime: 0.2
+  mouseSensitivityCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.5
+      inSlope: 0
+      outSlope: 5
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 2.5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  rotationLerpTime: 0.01
+  invertY: 0
 --- !u!1001 &1958406119
 PrefabInstance:
   m_ObjectHideFlags: 0

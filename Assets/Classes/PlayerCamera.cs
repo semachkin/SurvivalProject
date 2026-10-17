@@ -52,7 +52,10 @@ public class PlayerCamera : MonoBehaviour
 
         float activateTime = 0;
 
-        public void CheckKeybind() {
+        public void CheckKeybind() 
+		{
+			if (keys.Length == 0) return;
+
             bool status = true;
             foreach (KeyCode key in keys) 
 			{
@@ -180,7 +183,10 @@ public class PlayerCamera : MonoBehaviour
 
 	void TeleportToCamera() 
 	{
-		PlayerCamera.playerCharacter.Teleport(transform.position);
+		if (PlayerCamera.playerCharacter != null)
+		{
+			PlayerCamera.playerCharacter.Teleport(transform.position);
+		}
 	}
 
 	void UpdateUnderwater()
@@ -226,7 +232,7 @@ public class PlayerCamera : MonoBehaviour
 #endif
 	}
 
-	void Start()
+	void SpawnCharacter()
 	{
 		Character player = Character.CreateCharacter(playerCharacterSerialized);
 
