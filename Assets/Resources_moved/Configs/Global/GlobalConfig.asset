@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TestMode: 1
   playerSettings:
-    _quality: 3
-    _language: ru
+    _quality: 1
+    _language: en
     _screenMode: 3
-    screenWidth: 1920
-    screenHeight: 1080
+    screenWidth: 320
+    screenHeight: 200
     controls:
       inventory: 105
       craft: 101
@@ -39,3 +39,7 @@ MonoBehaviour:
     scrollSensitivity: 5
     mouseInverse: 0
     cameraShake: 0
+  texturesConfig:
+    CharacterBodyTextureSize: {x: 2048, y: 2048}
+    CharacterHeadTextureSize: {x: 750, y: 512}
+    NonPlayableCharacterTextureSizeFactor: 0.5

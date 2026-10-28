@@ -54,7 +54,7 @@
                         <ui:Toggle label="Mouse inverse" value="false" name="MouseInverseToggle" class="gametext scrollOption" style="align-self: center; align-items: stretch;" />
                     </ui:VisualElement>
                     <ui:VisualElement name="MouseSensitivity" class="scrollelement" style="flex-grow: 1; height: 50px; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
-                        <ui:Slider label="Mouse sensitivity" high-value="0.8" show-input-field="false" name="MouseSensitivitySlider" low-value="0.01" class="scrollOption gametext" style="align-self: center;" />
+                        <ui:Slider label="Mouse sensitivity" high-value="0.8" show-input-field="false" name="MouseSensitivitySlider" low-value="0.01" class="gametext scrollOption" style="align-self: center;" />
                     </ui:VisualElement>
                 </ui:ScrollView>
             </ui:VisualElement>

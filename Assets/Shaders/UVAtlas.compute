@@ -1,0 +1,67 @@
+
+#pragma kernel ComposeAtlas
+
+Texture2DArray<float4> _Sources;
+RWTexture2D<float4> _Result;
+
+struct AtlasEntry
+{
+    int4 sourceInfo;
+    uint4 rect;
+    float4 compression;
+    float4 color;
+};
+
+StructuredBuffer<AtlasEntry> _Entries;
+
+uint2 _SourcesSize;
+
+int _EntryCount;
+uint2 _OutputSize;
+
+[numthreads(8, 8, 1)]
+void ComposeAtlas(uint3 id : SV_DispatchThreadID)
+{
+    uint2 idp = uint2(id.xy);
+
+    if (any(idp >= _OutputSize)) return;
+
+    float4 result = (0);
+
+    for (int i = 0; i < _EntryCount; i++)
+    {
+        AtlasEntry entry = _Entries[i];
+
+        uint2 offset = entry.rect.xy;
+        uint2 size = entry.rect.zw;
+        float2 compression = entry.compression.xy;
+        float2 stretch = entry.compression.zw;
+        float4 color = entry.color;
+
+        uint2 pixel = idp / stretch;
+
+        int2 pixeloffset = pixel - offset;
+
+        int2 noncompressedsize = size / compression;
+
+        if (all(pixel >= offset) && all(pixeloffset < noncompressedsize))
+        {
+            pixeloffset *= compression;
+
+            uint idx = pixeloffset.x + pixeloffset.y * size.x;
+
+            int2 source = int2(idx % _SourcesSize.x, idx / _SourcesSize.x);
+
+            float4 src = _Sources.Load(int4(source, entry.sourceInfo.x, 0));
+
+            src *= color;
+
+            float a = saturate(src.a);
+
+            result.rgb = src.rgb * a + result.rgb * (1.0 - a);
+            result.a = a + result.a * (1.0 - a);
+        }
+    }
+
+    _Result[idp] = result;
+}

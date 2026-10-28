@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/CustomTemplates/ColorMenu.uss?fileID=7433441132597879392&amp;guid=8113f5f2217433443962b5f09993c313&amp;type=3#ColorMenu" />
+    <Style src="project://database/Assets/UI%20Toolkit/UnityStyles.uss?fileID=7433441132597879392&amp;guid=082e0d9368a09074ea47ef65f40a18cf&amp;type=3#UnityStyles" />
+    <Style src="project://database/Assets/UI%20Toolkit/InterfaceStyles.uss?fileID=7433441132597879392&amp;guid=2e9d9069048fa2b409b3d6ac74241a03&amp;type=3#InterfaceStyles" />
+    <ui:VisualElement name="colorMenu" class="interfacecolor" style="flex-grow: 1; position: absolute; width: 159px; height: auto; align-items: stretch;">
+        <ui:VisualElement name="hue" style="flex-grow: 1; flex-direction: row; height: 25px;">
+            <ui:Slider label="Slider" high-value="1" name="hueslider" class="colorslider" style="flex-direction: row; align-items: stretch;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="saturate" style="flex-grow: 1; flex-direction: row; height: 25px;">
+            <ui:Slider label="Slider" high-value="1" name="saturateslider" class="colorslider" style="flex-direction: row; align-items: stretch;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="value" style="flex-grow: 1; flex-direction: row; height: 25px;">
+            <ui:Slider label="Slider" high-value="1" name="valueslider" class="colorslider" style="flex-direction: row; align-items: stretch;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hex" style="flex-grow: 1; flex-direction: column; height: 25px;">
+            <ui:TextField picking-mode="Ignore" label="Text Field" max-length="6" is-delayed="false" password="false" value="FFFFFF" name="hexfield" class="gametext colortextfield" style="-unity-text-align: middle-left; font-size: 16px; min-width: 80%; max-width: 80%;" />
+        </ui:VisualElement>
+        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical">
+            <ui:VisualElement style="flex-grow: 1; padding-top: 2px; padding-right: 3px; padding-bottom: 2px; padding-left: 3px; flex-direction: row;">
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(255, 233, 165); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(217, 115, 38); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(255, 117, 199); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(217, 51, 1); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(26, 25, 25); margin-right: 2px; margin-left: 2px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; padding-top: 2px; padding-right: 3px; padding-bottom: 2px; padding-left: 3px; flex-direction: row;">
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(255, 153, 124); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(218, 81, 81); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(193, 120, 125); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(255, 158, 166); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(127, 80, 79); margin-right: 2px; margin-left: 2px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; padding-top: 2px; padding-right: 3px; padding-bottom: 2px; padding-left: 3px; flex-direction: row;">
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(234, 139, 116); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(255, 255, 255); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(87, 62, 41); margin-right: 2px; margin-left: 2px;" />
+                <ui:VisualElement name="cpreset" style="flex-grow: 1; height: 22px; max-width: 22px; background-color: rgb(255, 206, 164); margin-right: 2px; margin-left: 2px;" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:VisualElement style="flex-grow: 1; align-items: center; padding-top: 2px; padding-right: 0; padding-bottom: 3px; padding-left: 0; height: 30px;">
+            <ui:Button text="Done" parse-escape-sequences="true" display-tooltip-when-elided="true" name="donebutton" class="button gametext" style="min-height: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

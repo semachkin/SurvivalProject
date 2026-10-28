@@ -96,6 +96,13 @@ MonoBehaviour:
     - Locale-en
     - Locale-ru
     - Preload
+    - pupils
+    - hair
+    - textures
+    - meshes
+    - facemakeup
+    - nails
+    - croppedtextures
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: ebba0ef121f18a64ca36a80ac37b5717, type: 2}

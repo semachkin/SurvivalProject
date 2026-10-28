@@ -88,3 +88,7 @@ Slider:focus .unity-text-element.unity-label.unity-base-field__label {
 
 .list-without-foldout .unity-foldout__toggle {
 }
+
+SliderInt:focus .unity-text-element.unity-label.unity-base-field__label {
+    color: rgb(255, 255, 255);
+}

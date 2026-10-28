@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/InterfaceStyles.uss?fileID=7433441132597879392&amp;guid=2e9d9069048fa2b409b3d6ac74241a03&amp;type=3#InterfaceStyles" />
+    <Style src="project://database/Assets/UI%20Toolkit/UnityStyles.uss?fileID=7433441132597879392&amp;guid=082e0d9368a09074ea47ef65f40a18cf&amp;type=3#UnityStyles" />
+    <ui:VisualElement name="root" class="scrollelement interfacecolor" style="flex-grow: 1; height: auto; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: column; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+        <ui:Slider label="Slider name" high-value="1" show-input-field="false" name="slider" low-value="0" page-size="0.1" inverted="false" class="gametext scrollOption sh" style="align-self: center; flex-direction: row; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; display: flex;" />
+        <ui:VisualElement name="color" class="gametext scrollOption colorfield" style="flex-grow: 1; min-height: 24px; align-items: flex-start; display: flex;">
+            <ui:Label tabindex="-1" text="Color slot" parse-escape-sequences="true" display-tooltip-when-elided="true" name="slot" class="unity-base-field__label" style="-unity-text-align: middle-left;" />
+            <ui:VisualElement name="preview" class="colorfieldbutton" style="flex-grow: 1; min-height: 24px; max-width: 24px; margin-right: 14px; background-color: rgb(255, 255, 255);" />
+        </ui:VisualElement>
+        <ui:SliderInt label="Int name" high-value="2" name="int" page-size="0" class="gametext scrollOption sh">
+            <ui:Label tabindex="-1" text="0" parse-escape-sequences="true" display-tooltip-when-elided="true" name="count" style="text-shadow: 1px 1px 0 rgb(0, 0, 0);" />
+        </ui:SliderInt>
+    </ui:VisualElement>
+</ui:UXML>

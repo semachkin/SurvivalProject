@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using System;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceLocations;
 
 namespace UnityExtens
 {
@@ -39,6 +42,7 @@ namespace UnityExtens
             return parent.GetDescendantsTag(tag).Select(t => t.GetComponent<T>()).ToList();
         }
 
+        public static bool IsDescendantOf(this Transform child, Transform parent) => parent.RecursiveFind(t => t == child) == child;
 
         public static List<Transform> GetAncestors(this Transform child, int maxAncestors = 0)
         {
@@ -78,6 +82,11 @@ namespace UnityExtens
             component = default(T);
             return false;
         }
+    }
+
+    public static class ColorExtensions
+    {
+        public static Color RGB(this Color color, float alpha = 1) => new Color(color.r, color.g, color.b, alpha);
     }
 }
 
@@ -146,17 +155,30 @@ public class ResourcesManager : MonoBehaviour
 
     public Material invisibleMaterial;
 
+    public ComputeShader UVAtlasComputeShader;
+
     public GameObject characterSounds;
+
+    public GameObject characterEditorScene;
 
     public SyncDictionary<Character.CharacterDescription.Gender, SyncDictionary<Character.CharacterDescription.Race, GameObject>> CharactersModels;
 
     public Dictionary<string, ClothObject> ClothObjects = new();
 
-    public Dictionary<string, GameObject> Hairs = new();
+    public Dictionary<Character.CharacterDescription.Gender, List<HairObject>> Hairs = new();
 
     public Dictionary<CraftRecipe.CraftType, List<CraftRecipe>> CraftRecipes = new();
 
     public SyncDictionary<ObjectMaterial.Material, SoundClips> FootstepsAudioClips;
+
+    [HideInInspector]
+    public List<IResourceLocation> pupilsTextures = new();
+    [HideInInspector]
+    public List<IResourceLocation> faceMakeupTextures = new();
+    [HideInInspector]
+    public List<IResourceLocation> nailsTextures = new();
+    [HideInInspector]
+    public List<IResourceLocation> bodyTatsTextures = new();
 
     public UISounds uiSounds;
 
@@ -169,14 +191,44 @@ public class ResourcesManager : MonoBehaviour
         LoadHairs();
         LoadCraftRecipes();
         LoadClothObjects();
+
+        LoadAddressablesCategory("pupils", pupilsTextures);
+        LoadAddressablesCategory("facemakeup", faceMakeupTextures);
+        LoadAddressablesCategory("nails", nailsTextures);
+        LoadAddressablesCategory("bodytats", bodyTatsTextures);
+
+        print("Load resources");
+    }
+
+    void LoadAddressablesCategory(string label, List<IResourceLocation> targetList)
+    {
+        Addressables.LoadResourceLocationsAsync(label).Completed += handle =>
+        {
+            if (handle.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+            {
+                foreach (var location in handle.Result)
+                {
+                    targetList.Add(location);
+                }
+                Debug.Log($"Категория {label} успешно заполнена. Найдено: {targetList.Count}");
+            }
+            Addressables.Release(handle);
+        };
     }
 
     void LoadHairs()
     {
-        GameObject[] hairs = Resources.LoadAll<GameObject>("GameModels/Hairs");
+        HairObject[] hairs = Resources.LoadAll<HairObject>("Hairs");
 
-        foreach (GameObject hair in hairs)
-            Hairs.Add(hair.name, hair);
+        foreach (HairObject hair in hairs)
+        {
+            if (!Hairs.ContainsKey(hair.gender))
+                Hairs[hair.gender] = new List<HairObject>();
+
+            List<HairObject> list = Hairs[hair.gender] ;
+
+            list.Add(hair);
+        }
     }
 
     void LoadCraftRecipes()

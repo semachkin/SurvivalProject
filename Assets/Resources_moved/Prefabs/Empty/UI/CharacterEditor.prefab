@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3080816327209021504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3305265853905660544}
+  - component: {fileID: 1600746177213668060}
+  - component: {fileID: 2029711045257166878}
+  m_Layer: 0
+  m_Name: CharacterEditor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3305265853905660544
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3080816327209021504}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1600746177213668060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3080816327209021504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: ba9fce74391fc0e4792aa51f22006441, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 07783b8011db1184fb7f2cdd33e59c5c, type: 3}
+  m_SortingOrder: 3
+--- !u!114 &2029711045257166878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3080816327209021504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6d5d53b9f39884b82cea2b9dcf6f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  globalConfig: {fileID: 0}
+  document: {fileID: 0}
+  clothEquipment:
+  - shoes_01
+  - glasses_01
+  - shirt_01
+  - pants_01
+  underwearEquipment:
+  - panties_01
+  - bra_01
+  defaultCharacter:
+    inventory:
+      items: []
+      equipment: []
+      hotbar: []
+    stats:
+      health: 0
+      level: 0
+    description:
+      gender: 1
+      race: 1
+      bodySliders:
+        keys:
+        - Boobs
+        - Butt
+        values:
+        - 0.33
+        - 0.33
+      headSliders:
+        keys: []
+        values: []
+      hairId: 0
+      colorSlots:
+        slots: []
+  slidersListTemplate: {fileID: 9197481963319205126, guid: 850dff4eca8183f418f7b2fc051a72e9, type: 3}
+  fields:
+    keys: 00000000010000000300000002000000
+    values:
+    - list:
+      - type: 1
+        localizationId: boobs
+        sliderType: 1
+        shapeKey: Boobs
+        colorSlot: 0
+      - type: 1
+        localizationId: butt
+        sliderType: 1
+        shapeKey: Butt
+        colorSlot: 0
+      - type: 1
+        localizationId: thighs
+        sliderType: 1
+        shapeKey: Thighs
+        colorSlot: 0
+      - type: 1
+        localizationId: hips
+        sliderType: 1
+        shapeKey: Hips_Size
+        colorSlot: 0
+      - type: 1
+        localizationId: hipsbone
+        sliderType: 1
+        shapeKey: Hips_Bone
+        colorSlot: 0
+      - type: 1
+        localizationId: legsspread
+        sliderType: 1
+        shapeKey: Legs_Spread
+        colorSlot: 0
+      - type: 1
+        localizationId: kneespread
+        sliderType: 1
+        shapeKey: Knee_Spread
+        colorSlot: 0
+      - type: 1
+        localizationId: innerthigh
+        sliderType: 1
+        shapeKey: Inner_Thigh
+        colorSlot: 0
+      - type: 1
+        localizationId: assapple
+        sliderType: 1
+        shapeKey: Ass_Apple
+        colorSlot: 0
+    - list:
+      - type: 1
+        localizationId: nosewidth
+        sliderType: 0
+        shapeKey: Nose_Width
+        colorSlot: 0
+      - type: 1
+        localizationId: noseheight
+        sliderType: 0
+        shapeKey: Nose_Height
+        colorSlot: 0
+      - type: 1
+        localizationId: noselength
+        sliderType: 0
+        shapeKey: Nose_Length
+        colorSlot: 0
+      - type: 1
+        localizationId: nosetipheight
+        sliderType: 0
+        shapeKey: NoseTip_Height
+        colorSlot: 0
+      - type: 1
+        localizationId: nosetipsize
+        sliderType: 0
+        shapeKey: NoseTip_Size
+        colorSlot: 0
+      - type: 1
+        localizationId: mouthheight
+        sliderType: 0
+        shapeKey: Mouth_Height
+        colorSlot: 0
+      - type: 1
+        localizationId: browswidth
+        sliderType: 0
+        shapeKey: Brows_Width
+        colorSlot: 0
+      - type: 1
+        localizationId: browsheight
+        sliderType: 0
+        shapeKey: Brows_Height
+        colorSlot: 0
+    - list:
+      - type: 20
+        localizationId: hair
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 0
+      - type: 2
+        localizationId: haircolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 1
+    - list:
+      - type: 1
+        localizationId: eyesdistance
+        sliderType: 0
+        shapeKey: Eyes_Distance
+        colorSlot: 0
+      - type: 1
+        localizationId: eyelidsincline
+        sliderType: 0
+        shapeKey: Eyelids_Incline
+        colorSlot: 0
+      - type: 1
+        localizationId: eyesincline
+        sliderType: 0
+        shapeKey: Eyes_Incline
+        colorSlot: 0
+      - type: 1
+        localizationId: pupil
+        sliderType: 0
+        shapeKey: Pupil_Small
+        colorSlot: 0
+      - type: 36
+        localizationId: pupiltexture
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 0
+  currentCharacter: {fileID: 0}
+  currentScene: {fileID: 0}

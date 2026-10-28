@@ -1,13 +1,42 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/InterfaceStyles.uss?fileID=7433441132597879392&amp;guid=2e9d9069048fa2b409b3d6ac74241a03&amp;type=3#InterfaceStyles" />
     <Style src="project://database/Assets/UI%20Toolkit/UnityStyles.uss?fileID=7433441132597879392&amp;guid=082e0d9368a09074ea47ef65f40a18cf&amp;type=3#UnityStyles" />
-    <ui:VisualElement name="root" style="flex-grow: 1;">
-        <ui:VisualElement name="sliders" class="interfacecolor charactereditor" style="flex-grow: 1; margin-top: 15px; margin-left: 15px; margin-bottom: 15px; margin-right: 15px; width: 40%; align-self: flex-end;">
-            <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" mode="Horizontal" vertical-page-size="-1" class="gametext" style="padding-top: 5px; flex-direction: row; padding-right: 5px; padding-left: 5px; max-height: 25px;">
-                <ui:Button text="Body" parse-escape-sequences="true" display-tooltip-when-elided="true" name="bodyButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
-                <ui:Button text="Head" parse-escape-sequences="true" display-tooltip-when-elided="true" name="headButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
-            </ui:ScrollView>
-            <ui:ListView name="slidersList" style="align-items: stretch;" />
+    <ui:VisualElement name="root" style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement name="sliders" class="charactereditor" style="flex-grow: 1; margin-top: 0; margin-left: 0; margin-bottom: 0; margin-right: 0; align-self: flex-end; max-width: 62%; height: 100%; position: absolute; right: 0; padding-top: 15px; padding-right: 15px; padding-bottom: 0; padding-left: 15px; flex-direction: row; align-items: flex-end;">
+            <ui:VisualElement name="settings" class="interfacecolor charactereditorsettings" style="flex-grow: 1; height: 38%; width: 69%; justify-content: flex-start; bottom: 0; margin-right: 15px;">
+                <ui:Label tabindex="-1" text="Scene settings" parse-escape-sequences="true" display-tooltip-when-elided="true" name="title" class="gametext" style="-unity-text-align: middle-left; margin-top: 0; margin-right: 0; margin-bottom: 5px; margin-left: 0; padding-top: 3px; padding-bottom: 0; padding-right: 5px; padding-left: 5px; font-size: 14px;" />
+                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="clothes" style="flex-grow: 1; height: auto; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: column; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Toggle label="Clothes" value="false" name="clothesToggle" class="gametext smalltoggle" style="align-self: auto; align-items: stretch; font-size: 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 5px; padding-bottom: 5px; padding-left: 5px;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="underwear" style="flex-grow: 1; height: auto; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: column; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Toggle label="Underwear" value="false" name="underwearToggle" class="gametext smalltoggle" style="align-self: auto; align-items: stretch; font-size: 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 5px; padding-bottom: 5px; padding-left: 5px;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="light" style="flex-grow: 1; height: auto; -unity-text-outline-color: rgba(0, 0, 0, 0); min-height: auto; max-height: none; width: auto; background-color: rgba(0, 0, 0, 0); flex-direction: column; justify-content: flex-end; align-items: stretch; align-self: auto; -unity-text-align: upper-left; white-space: normal;">
+                        <ui:Toggle label="Light" value="false" name="lightToggle" class="gametext smalltoggle" style="align-self: auto; align-items: stretch; font-size: 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 5px; padding-bottom: 5px; padding-left: 5px;" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement class="interfacecolor" style="flex-grow: 1; height: 100%;">
+                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" mode="Horizontal" vertical-page-size="-1" horizontal-page-size="-1" horizontal-scroller-visibility="AlwaysVisible" name="ScrollView" class="gametext sw" style="padding-top: 5px; flex-direction: column; padding-right: 5px; padding-left: 5px; max-height: 45px; min-height: 45px;">
+                    <ui:Button text="Body" parse-escape-sequences="true" display-tooltip-when-elided="true" name="bodyButton" class="button buttonselected" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Head" parse-escape-sequences="true" display-tooltip-when-elided="true" name="headButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Head" parse-escape-sequences="true" display-tooltip-when-elided="true" name="eyesButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Hair" parse-escape-sequences="true" display-tooltip-when-elided="true" name="hairButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Hair" parse-escape-sequences="true" display-tooltip-when-elided="true" name="bodyCButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Hair" parse-escape-sequences="true" display-tooltip-when-elided="true" name="makeupButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Hair" parse-escape-sequences="true" display-tooltip-when-elided="true" name="tatsButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                    <ui:Button text="Hair" parse-escape-sequences="true" display-tooltip-when-elided="true" name="personalityButton" class="button" style="padding-top: 0; padding-right: 5px; padding-bottom: 0; padding-left: 5px; min-width: 62px; margin-top: 0; margin-bottom: 0;" />
+                </ui:ScrollView>
+                <ui:ListView name="slidersList" fixed-item-height="50" show-bound-collection-size="false" virtualization-method="DynamicHeight" style="align-items: stretch; min-height: 264px;" />
+            </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="topbar" style="flex-grow: 1; position: absolute; height: auto; left: 5px; top: 0; flex-direction: row; justify-content: flex-start;">
+            <ui:VisualElement name="mark0" class="gametext" style="flex-grow: 1; max-height: 28px; flex-direction: row;">
+                <ui:Label tabindex="-1" text="Change view" parse-escape-sequences="true" display-tooltip-when-elided="true" name="text" style="font-size: 10px; -unity-text-align: middle-left; padding-right: 0; margin-right: 2px; text-shadow: 1px 1px 3px rgb(0, 0, 0);" />
+                <ui:Label tabindex="-1" text="Up/Down" parse-escape-sequences="true" display-tooltip-when-elided="true" class="interfacecolor" style="font-size: 10px; padding-right: 5px; padding-left: 5px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="doneButton" class="button gametext" style="position: absolute; bottom: 0;" />
     </ui:VisualElement>
 </ui:UXML>

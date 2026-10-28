@@ -90,22 +90,22 @@ Material:
     - _GlossyReflections: 1
     - _Metallic: 0.066
     - _Mode: 1
-    - _NormalFactor: 0.71
+    - _NormalFactor: 0.9
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RoughnessIntensity: 2.49
+    - _RoughnessIntensity: 1.76
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _ColB1: {r: 0.7647059, g: 0.32941177, b: 0.27058825, a: 1}
-    - _ColB2: {r: 0.91764706, g: 0.54509807, b: 0.45490196, a: 1}
+    - _ColB1: {r: 0.7647059, g: 0.32941175, b: 0.2705882, a: 1}
+    - _ColB2: {r: 0.91764706, g: 0.545098, b: 0.45490193, a: 1}
     - _ColG1: {r: 0.49803922, g: 0.3137255, b: 0.30980393, a: 1}
-    - _ColG2: {r: 0.91764706, g: 0.54509807, b: 0.45490196, a: 1}
-    - _ColR1: {r: 1, g: 0.61960787, b: 0.6509804, a: 1}
-    - _ColR2: {r: 0.91764706, g: 0.54509807, b: 0.45490196, a: 1}
+    - _ColG2: {r: 0.91764706, g: 0.545098, b: 0.45490193, a: 1}
+    - _ColR1: {r: 1, g: 0.61960775, b: 0.6509804, a: 1}
+    - _ColR2: {r: 0.91764706, g: 0.54509795, b: 0.45490193, a: 1}
     - _Color: {r: 1, g: 0.80784285, b: 0.64313734, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _MainColor: {r: 1, g: 0.80784315, b: 0.6431373, a: 1}

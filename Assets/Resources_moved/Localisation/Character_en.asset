@@ -1,0 +1,207 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Character_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: a15b74cde59107343b6dfba8703a673b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 137935572992
+    m_Localized: Breast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10668025171968
+    m_Localized: Buttocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10798556106752
+    m_Localized: Thighs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10850229932032
+    m_Localized: Hips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10912070750208
+    m_Localized: Pelvic bone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11262114779136
+    m_Localized: Legs spacing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12624894480384
+    m_Localized: Knees together
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12817593389056
+    m_Localized: Inner thighs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13068446322688
+    m_Localized: Buttocks shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29243800670208
+    m_Localized: Eyes distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29337979572224
+    m_Localized: Pupil size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29437204221952
+    m_Localized: Eyelids shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29761738493952
+    m_Localized: Nose width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29815865987072
+    m_Localized: Nose height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29898040791040
+    m_Localized: Nosetip height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29964646338560
+    m_Localized: Nosetip size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30059571826688
+    m_Localized: Nose length
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30123123920896
+    m_Localized: Eyes incline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30218212986880
+    m_Localized: Mouth height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30288475967488
+    m_Localized: Brows width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30307404861440
+    m_Localized: Brows height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1808169187266560
+    m_Localized: Hair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1808319733420032
+    m_Localized: Color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2490542879002624
+    m_Localized: Left pupil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2950240572919808
+    m_Localized: Butt redness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2950407208423424
+    m_Localized: Rendess strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2973785298423808
+    m_Localized: Shoulders redness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2973886527950848
+    m_Localized: Redness strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2973968367210496
+    m_Localized: Upper chest and lower belly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2974152815923200
+    m_Localized: Redness strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2974262199177216
+    m_Localized: Nipples
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2974418395058176
+    m_Localized: Inner vaginal flesh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975012711157760
+    m_Localized: Inner anal flesh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975342282788864
+    m_Localized: Lipstick color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975408858976256
+    m_Localized: Face redness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975484155121664
+    m_Localized: Eyelashes color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975550693560320
+    m_Localized: Brows color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2976354305429504
+    m_Localized: Skin color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978319311687680
+    m_Localized: Eyelashes transparency
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978504519569408
+    m_Localized: Brows transparency
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978647230763008
+    m_Localized: Redness strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978717594406912
+    m_Localized: Lipstick transparency
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3190963796824064
+    m_Localized: Right pupil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3213796950265856
+    m_Localized: Makeup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3313891200847872
+    m_Localized: Makeup color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3313984712855552
+    m_Localized: Makeup transparency
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

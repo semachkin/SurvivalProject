@@ -107,6 +107,46 @@ MonoBehaviour:
     m_Key: changeCameraMode_controls
     m_Metadata:
       m_Items: []
+  - m_Id: 114200234767798272
+    m_Key: bodyButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114200273703522304
+    m_Key: headButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603161885560832
+    m_Key: hairButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603224351330304
+    m_Key: bodyCButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603355947618304
+    m_Key: tatsButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603475606917120
+    m_Key: makeupButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603527951831040
+    m_Key: personalityButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 116407575311405056
+    m_Key: done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 116661539332280320
+    m_Key: eyesButton_ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117000188544536576
+    m_Key: scenesettings
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

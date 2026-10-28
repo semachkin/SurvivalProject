@@ -110,6 +110,46 @@ MonoBehaviour:
     m_Localized: Camera mode
     m_Metadata:
       m_Items: []
+  - m_Id: 114200234767798272
+    m_Localized: Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114200273703522304
+    m_Localized: Face
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603161885560832
+    m_Localized: Hair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603224351330304
+    m_Localized: Skin Colors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603355947618304
+    m_Localized: Tats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603475606917120
+    m_Localized: Makeup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115603527951831040
+    m_Localized: Personality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 116407575311405056
+    m_Localized: Done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 116661539332280320
+    m_Localized: Eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117000188544536576
+    m_Localized: Scene settings
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -239,6 +239,10 @@ PrefabInstance:
       value: Butt
       objectReference: {fileID: 0}
     - target: {fileID: -4396642182433536433, guid: e103f5aaa62802446b73f22446245f32, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: c54dcadc651b9394fa5ecc200a0b6fb3, type: 2}
+    - target: {fileID: -4396642182433536433, guid: e103f5aaa62802446b73f22446245f32, type: 3}
       propertyPath: m_BlendShapeWeights.Array.data[12]
       value: 31
       objectReference: {fileID: 0}
@@ -652,22 +656,24 @@ MonoBehaviour:
     headSliders:
       keys: []
       values: []
-    hairStyle: 
-    hairColor:
-      colors: []
+    hairId: 0
+    colorSlots:
+      slots: []
+    textureSlots:
+      slots: 
   sliderBoneTrees:
   - type: 1
     mapping: 0
     range:
       Min: 0
-      Max: 1
+      Max: 0.33
     sliderName: Boobs
     tag: Boobs
   - type: 1
     mapping: 0
     range:
       Min: 0
-      Max: 1
+      Max: 0.15
     sliderName: Butt
     tag: Butt
 --- !u!54 &2648777667352243000
@@ -1018,8 +1024,8 @@ MonoBehaviour:
       mapping: 0
       drivedShapeKeys: []
     - range:
-        Min: -1
-        Max: 1
+        Min: -5
+        Max: 10
       value: 0
       drivedValue: 0.31
       appliedValue: 0

@@ -1255,9 +1255,8 @@ MonoBehaviour:
       headSliders:
         keys: []
         values: []
-      hairStyle: 
-      hairColor:
-        colors: []
+      hairId: 0
+      colorSlots: []
   waterPanel: {fileID: 693714341}
   SwitchKeys: 3001000070000000
   TeleportKeys: 3001000074000000

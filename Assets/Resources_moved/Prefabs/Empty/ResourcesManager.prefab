@@ -47,7 +47,9 @@ MonoBehaviour:
   globalConfig: {fileID: 11400000, guid: f2f90fbf99155564682ceb828d9d228c, type: 2}
   statsConfig: {fileID: 11400000, guid: a7b93f0c0e4b29148a7a9e04118df797, type: 2}
   invisibleMaterial: {fileID: 2100000, guid: 2ee7cbc3338beec47847df3199740e70, type: 2}
+  UVAtlasComputeShader: {fileID: 7200000, guid: 6254d8af129dcfc4b939471d40c1ebb5, type: 3}
   characterSounds: {fileID: 2345402432383310770, guid: 5819306ff4bf4a1459b57d26bd6b721d, type: 3}
+  characterEditorScene: {fileID: 6727077108568227098, guid: dcd14e630060bdb4783d33a51b4ac479, type: 3}
   CharactersModels:
     keys: 01000000
     values:
@@ -72,6 +74,8 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 83c687a26d51b414d8358ae2e7578654, type: 3}
       - {fileID: 8300000, guid: 8ecd7eb59c20fb14092e03afe2584423, type: 3}
       - {fileID: 8300000, guid: 3d5159c9ffedeb0458ffb3a2ae1f797a, type: 3}
+  uiSounds:
+    click: {fileID: 0}
   WaterSplashSounds:
     minPitch: 1
     maxPitch: 1

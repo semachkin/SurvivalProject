@@ -1,0 +1,212 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Character Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Character
+  m_TableCollectionNameGuidString: a15b74cde59107343b6dfba8703a673b
+  m_Entries:
+  - m_Id: 137935572992
+    m_Key: boobs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10668025171968
+    m_Key: butt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10798556106752
+    m_Key: thighs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10850229932032
+    m_Key: hips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10912070750208
+    m_Key: hipsbone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11262114779136
+    m_Key: legsspread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12624894480384
+    m_Key: kneespread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12817593389056
+    m_Key: innerthigh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13068446322688
+    m_Key: assapple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29243800670208
+    m_Key: eyesdistance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29337979572224
+    m_Key: pupil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29437204221952
+    m_Key: eyelidsincline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29761738493952
+    m_Key: nosewidth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29815865987072
+    m_Key: noseheight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29898040791040
+    m_Key: nosetipheight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29964646338560
+    m_Key: nosetipsize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30059571826688
+    m_Key: noselength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30123123920896
+    m_Key: eyesincline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30218212986880
+    m_Key: mouthheight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30288475967488
+    m_Key: browswidth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30307404861440
+    m_Key: browsheight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1808169187266560
+    m_Key: hair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1808319733420032
+    m_Key: haircolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2490542879002624
+    m_Key: pupiltextureleft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2950240572919808
+    m_Key: buttredness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2950407208423424
+    m_Key: buttredness_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2973785298423808
+    m_Key: shouldersredness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2973886527950848
+    m_Key: shouldersredness_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2973968367210496
+    m_Key: bucredness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2974152815923200
+    m_Key: bucredness_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2974262199177216
+    m_Key: nipplescolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2974418395058176
+    m_Key: vaginacolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975012711157760
+    m_Key: analcolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975342282788864
+    m_Key: lipscolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975408858976256
+    m_Key: faceredness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975484155121664
+    m_Key: eyelashescolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2975550693560320
+    m_Key: browscolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2976354305429504
+    m_Key: skincolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978319311687680
+    m_Key: eyelashescolor_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978504519569408
+    m_Key: browscolor_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978647230763008
+    m_Key: faceredness_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2978717594406912
+    m_Key: lipscolor_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3190963796824064
+    m_Key: pupiltextureright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3213796950265856
+    m_Key: makeupslot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3313891200847872
+    m_Key: makeupslot_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3313984712855552
+    m_Key: makeupslot_alpha
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7570987921173118978
+  references:
+    version: 2
+    RefIds:
+    - rid: 7570987921173118978
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1792412973370
