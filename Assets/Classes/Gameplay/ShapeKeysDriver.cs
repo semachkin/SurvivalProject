@@ -58,6 +58,8 @@ public class ShapeKeysDriver : MonoBehaviour
 
         public bool driver;
 
+        public bool changeDriverShape;
+
         public Mapping mapping;
         
         public List<DrivedShapeKey> drivedShapeKeys;
@@ -122,6 +124,11 @@ public class ShapeKeysDriver : MonoBehaviour
         if (shapeKey.driver)
         {
             shapeKey.CalculateDrivedValues();
+
+            if (shapeKey.changeDriverShape)
+            {
+                SetBlendShape(key, shapeKey.Mapped);
+            }
 
             foreach (DrivedShapeKey drived in shapeKey.drivedShapeKeys)
             {

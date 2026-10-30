@@ -7,8 +7,9 @@
             <ui:Label tabindex="-1" text="Color slot" parse-escape-sequences="true" display-tooltip-when-elided="true" name="slot" class="unity-base-field__label" style="-unity-text-align: middle-left;" />
             <ui:VisualElement name="preview" class="colorfieldbutton" style="flex-grow: 1; min-height: 24px; max-width: 24px; margin-right: 14px; background-color: rgb(255, 255, 255);" />
         </ui:VisualElement>
-        <ui:SliderInt label="Int name" high-value="2" name="int" page-size="0" class="gametext scrollOption sh">
+        <ui:SliderInt label="Int name" high-value="2" name="int" page-size="0" class="gametext scrollOption sh" style="margin-left: 0;">
             <ui:Label tabindex="-1" text="0" parse-escape-sequences="true" display-tooltip-when-elided="true" name="count" style="text-shadow: 1px 1px 0 rgb(0, 0, 0);" />
         </ui:SliderInt>
+        <ui:Toggle label="Toggle" name="toggle" class="gametext smalltoggle" />
     </ui:VisualElement>
 </ui:UXML>

@@ -15,3 +15,11 @@ MonoBehaviour:
   Dumping: 0.415
   Stiffness: 3.5
   Mass: 1.5
+  Elasticity: 1
+  Slipping: 0
+  Elastic: 0
+  ConstMaxAngle: 1
+  maxAngles:
+  - 0
+  minStretch: 1
+  maxStretch: 1

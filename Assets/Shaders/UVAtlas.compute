@@ -44,7 +44,9 @@ void ComposeAtlas(uint3 id : SV_DispatchThreadID)
 
         int2 noncompressedsize = size / compression;
 
-        if (all(pixel >= offset) && all(pixeloffset < noncompressedsize))
+        uint isin = all(pixel >= offset) && all(pixeloffset < noncompressedsize);
+
+        if (isin)
         {
             pixeloffset *= compression;
 

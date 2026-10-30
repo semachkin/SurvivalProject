@@ -20,3 +20,5 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   id: shoes_01
   boneTreeModifiers: []
+  type: 1
+  heelsHeight: 1

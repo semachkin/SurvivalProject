@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System;
+using System.Reflection;
 using UnityEngine;
 using UnityExtens;
 using UnityEngine.AddressableAssets;
@@ -72,7 +73,7 @@ public class Character : MonoBehaviour
         }
 
 
-        public EquipmentObject(AsyncOperationHandle<GameObject> loadHandle) => this.loadHandle = loadHandle;
+        public EquipmentObject(AsyncOperationHandle<GameObject> loadHandle, ClothObject cloth) => (this.loadHandle, this.clothObject) = (loadHandle, cloth);
     }
 
     [System.Serializable]
@@ -128,6 +129,19 @@ public class Character : MonoBehaviour
                 return Filter.Hotbar;
 
             return Filter.None;
+        }
+
+        public List<EquipmentObject> GetEquipmentWithType(ClothObject.ClothType type)
+        {
+            var list = new List<EquipmentObject>();
+
+            foreach (var (str, equipment) in equipmentObjects)
+            {
+                if (equipment.clothObject.type == type)
+                    list.Add(equipment);
+            }
+
+            return list;
         }
 
         public int ItemCount(string id, Filter filter)
@@ -453,6 +467,59 @@ public class Character : MonoBehaviour
     }
 
     [System.Serializable]
+    public class Personality
+    {
+        public bool Nudist;
+        public bool Nymphomaniac;
+        public bool Myopia;
+
+        public delegate void PersonalityUpdate(string field, bool newStatus, bool lastStatus);
+
+        public event PersonalityUpdate OnPersonalityUpdated;
+
+        public Dictionary<string, bool> GetAllFields()
+        {
+            var dictionary = new Dictionary<string, bool>();
+
+            FieldInfo[] fields = typeof(Personality).GetFields(BindingFlags.Public | BindingFlags.Instance);
+
+            foreach (FieldInfo field in fields)
+            {
+                dictionary[field.Name] = (bool)field.GetValue(this);
+            }
+
+            return dictionary;
+        }
+
+        public bool this[string key]
+        {
+            get
+            {
+                FieldInfo fieldInfo = typeof(Personality).GetField(key, BindingFlags.Public | BindingFlags.Instance);
+
+                if (fieldInfo != null)
+                    return (bool)fieldInfo.GetValue(this);
+
+                return false;
+            }
+            set 
+            {
+                FieldInfo fieldInfo = typeof(Personality).GetField(key, BindingFlags.Public | BindingFlags.Instance);
+
+                if (fieldInfo != null)
+                {
+                    bool lastStatus = (bool)fieldInfo.GetValue(this);
+                    if (lastStatus != value)
+                    {
+                        fieldInfo.SetValue(this, value);
+                        OnPersonalityUpdated?.Invoke(key, value, lastStatus);
+                    }
+                }
+            }
+        }
+    }
+
+    [System.Serializable]
     public class CharacterDescription
     {
         [System.Serializable]
@@ -474,6 +541,8 @@ public class Character : MonoBehaviour
         public Race race;
         public BodySliders bodySliders;
         public BodySliders headSliders;
+
+        public Personality personality;
 
         public int hairId;
 
@@ -587,7 +656,7 @@ public class Character : MonoBehaviour
                     {
                         _transform.TryGetComponent<Animator>(out animator);
 
-                        mesh = _transform.RecursiveFind<SkinnedMeshRenderer>()?.GetComponent<SkinnedMeshRenderer>();
+                        mesh = _transform.RecursiveFindTag("CharacterComponentMainMesh")?.GetComponent<SkinnedMeshRenderer>();
                         if (mesh == null)
                             _transform.TryGetComponent(out mesh);
 
@@ -946,6 +1015,11 @@ public class Character : MonoBehaviour
         }
     }
 
+    // SLOTS SIGNATURE
+    // 1-19 main slots
+    // 20-99 face
+    // 100-199 body
+
     public void UpdateColorSlots(int slot)
     {
         if (characterComponents == null) return;
@@ -997,14 +1071,23 @@ public class Character : MonoBehaviour
                 skinlow.SetColor("_MainColor", color.RGB());
                 face.SetColor("_MainColor", color.RGB());
                 break;
+            case 13: // Nails
+                characterComponents.bodyTexture.SetColor(3, color.RGB());
+                break;
         }
 
-        if (slot > 15 && slot < 115) // face textures
+
+        if (slot >= 20 && slot < 200)
         {
-            int textureSlot = description.textureSlots[slot-15];
-            LoadTexture<CroppedTexture>(ResourcesManager.Instance.faceMakeupTextures, textureSlot, slot-15, texture => {
-                characterComponents.headTexture.SetTextureColor(texture, description.colorSlots[slot]);
-            });
+            int textureSlot = description.textureSlots[slot];
+            if (slot < 100)
+            {
+                characterComponents.headTexture.SetColor(slot, color);
+            }
+            else
+            {
+                characterComponents.bodyTexture.SetColor(slot, color);
+            }
         }
     }
 
@@ -1029,7 +1112,7 @@ public class Character : MonoBehaviour
 
     Dictionary<int, IAssetLoadHandle> texturesHandles = new();
 
-    void LoadTexture<T>(List<IResourceLocation> list, int textureIdx, int colorSlot, Action<T> loaded)
+    void LoadTexture<T>(List<IResourceLocation> list, int textureIdx, int colorSlot, Action<T> loaded, Action failed = null)
     {
         if (!texturesHandles.TryGetValue(colorSlot, out var baseHandle))
         {
@@ -1041,10 +1124,8 @@ public class Character : MonoBehaviour
 
         if (textureIdx >= list.Count || textureIdx < 0)
         {
-            if (textureLoadHandle.handle.IsValid())
-            {
-                textureLoadHandle.Release();
-            }
+            textureLoadHandle.Release();
+            failed?.Invoke();
             return;
         }
 
@@ -1052,9 +1133,8 @@ public class Character : MonoBehaviour
 
         if (location.PrimaryKey == textureLoadHandle.LocationKey && textureLoadHandle.handle.IsValid())
         {
-            print($"same location {location.PrimaryKey}");
             if (textureLoadHandle.handle.IsDone && textureLoadHandle.handle.Status == AsyncOperationStatus.Succeeded)
-               {
+            {
                 loaded?.Invoke(textureLoadHandle.handle.Result);
             }
             return;
@@ -1092,15 +1172,27 @@ public class Character : MonoBehaviour
             case 2: // right pupil
                 LoadTexture<Texture2D>(ResourcesManager.Instance.pupilsTextures, idx, slot, texture => rightPupil.SetTexture("_MainTex", texture));
                 break;
+            case 3: // nails
+                LoadTexture<CroppedTexture>(ResourcesManager.Instance.nailsTextures, idx, slot, texture => {
+                    characterComponents.bodyTexture.SetTexture(texture, description.colorSlots[13], 3);
+                });
+                break;
         }
 
-        characterComponents.headTexture.textures.Clear();
-
-        if (slot >= 3 && slot < 100) // makeup
+        if (slot >= 20 && slot < 100) // makeup
         {
             LoadTexture<CroppedTexture>(ResourcesManager.Instance.faceMakeupTextures, idx-1, slot, texture => {
-                characterComponents.headTexture.AddTexture(texture, description.colorSlots[15 + slot]);
-                print(texture);
+                characterComponents.headTexture.SetTexture(texture, description.colorSlots[slot], slot);
+            }, () => {
+                characterComponents.headTexture.RemoveTexture(slot);
+            });
+        }
+        if (slot >= 100 && slot < 200) // body tats
+        {
+            LoadTexture<CroppedTexture>(ResourcesManager.Instance.bodyTatsTextures, idx-1, slot, texture => {
+                characterComponents.bodyTexture.SetTexture(texture, description.colorSlots[slot], slot);
+            }, () => {
+                characterComponents.bodyTexture.RemoveTexture(slot);
             });
         }
     }
@@ -1109,8 +1201,8 @@ public class Character : MonoBehaviour
     {
         public int width, height;
 
-        public List<CroppedTexture> textures;
-        public List<Color> colors;
+        public Dictionary<int, CroppedTexture> textures;
+        public Dictionary<int, Color> colors;
 
         public RenderTexture Result;
 
@@ -1129,32 +1221,26 @@ public class Character : MonoBehaviour
             public float r, g, b, a;
         }
 
-        public void AddTexture(CroppedTexture texture, Color color)
+        public void Clear()
         {
-            if (!textures.Contains(texture))
-            {
-                textures.Add(texture);
-                colors.Add(color);
-            }
+            textures.Clear();
+            colors.Clear();
         }
-        public void RemoveTexture(CroppedTexture texture)
+        public void RemoveTexture(int slot)
         {
-            int idx = textures.IndexOf(texture);
-            if (idx != -1)
-            {
-                textures.RemoveAt(idx);
-                colors.RemoveAt(idx);
-            }
+            textures[slot] = null;
+            Compose();
         }
-
-        public void SetTextureColor(CroppedTexture texture, Color color)
+        public void SetTexture(CroppedTexture texture, Color color, int slot)
         {
-            int idx = textures.IndexOf(texture);
-            if (idx != -1)
-            {
-                colors[idx] = color;
-                Compose();
-            }
+            textures[slot] = texture;
+            colors[slot] = color;
+            Compose();
+        }
+        public void SetColor(int slot, Color color)
+        {
+            colors[slot] = color;
+            Compose();
         }
 
         public void Compose()
@@ -1168,25 +1254,30 @@ public class Character : MonoBehaviour
             GL.Clear(false, true, Color.clear);
             RenderTexture.active = previous;
 
-            int count = textures.Count;
+            int count = 0;
+
+            int maxWidth = 0;
+            int maxHeight = 0;
+
+            foreach (var (slot, texture) in textures)
+            {
+                if (texture != null)
+                {
+                    maxWidth = Mathf.Max(texture.texture.width, maxWidth);
+                    maxHeight = Mathf.Max(texture.texture.height, maxHeight);
+                    count++;
+                }
+            }
 
             composeCount = count;
 
-            if (textures.Count == 0) return;
+            if (count == 0) return;
 
             Texture2DArray sources = null;
             ComputeBuffer buffer = null;
 
             try
             {
-                int maxWidth = 0;
-                int maxHeight = 0;
-
-                foreach (CroppedTexture texture in textures)
-                {
-                    maxWidth = Mathf.Max(texture.texture.width, maxWidth);
-                    maxHeight = Mathf.Max(texture.texture.height, maxHeight);
-                }
 
                 sources = new Texture2DArray(maxWidth, maxHeight, count, TextureFormat.RGBA32, false, true)
                 {
@@ -1196,12 +1287,22 @@ public class Character : MonoBehaviour
 
                 EntryData[] metadata = new EntryData[count];
 
-                for (int i = 0; i < count; i++)
-                {
-                    CroppedTexture cropped = textures[i];
-                    Color color = colors[i];
+                Color[] pixelsBuffer = new Color[maxWidth * maxHeight];
 
-                    sources.SetPixels(cropped.texture.GetPixels(), i, 0);
+                int i = 0;
+                foreach (var (slot, cropped) in textures)
+                {
+                    if (cropped == null) continue;
+
+                    Color color = colors[slot];
+
+                    int textureSize = cropped.texture.width * cropped.texture.height;
+
+                    System.Array.Clear(pixelsBuffer, 0, pixelsBuffer.Length);
+
+                    System.Array.Copy(cropped.texture.GetPixels(), 0, pixelsBuffer, 0, textureSize);
+
+                    sources.SetPixels(pixelsBuffer, i, 0);
 
                     float widthCompressed = (float)cropped.texture.width/cropped.nonCompressedSize.x;
                     float heightCompressed = (float)cropped.texture.height/cropped.nonCompressedSize.y;
@@ -1225,6 +1326,8 @@ public class Character : MonoBehaviour
                         b = color.b,
                         a = color.a
                     };
+
+                    i++;
                 }
 
                 sources.Apply(false, true);
@@ -1250,11 +1353,6 @@ public class Character : MonoBehaviour
             }
         }
 
-        public void CheckAndCompose() 
-        {
-            if (textures.Count != composeCount) Compose();
-        }
-
         public void destroy()
         {
             if (Result != null)
@@ -1268,8 +1366,8 @@ public class Character : MonoBehaviour
         {
             (width, height) = (size.x, size.y);
 
-            textures = new List<CroppedTexture>();
-            colors = new List<Color>();
+            textures = new Dictionary<int, CroppedTexture>();
+            colors = new Dictionary<int, Color>();
 
             Result = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear)
             {
@@ -1295,6 +1393,21 @@ public class Character : MonoBehaviour
         mesh.rootBone = characterComponents.body.rootBone;
     }
 
+    void UpdateHeels()
+    {
+        List<EquipmentObject> heels = inventory.GetEquipmentWithType(ClothObject.ClothType.Heels);
+
+        float maxHeelHeight = 0;
+
+        heels.ForEach(x => maxHeelHeight = Mathf.Max(maxHeelHeight, x.clothObject.heelsHeight));
+
+        int heelsLayer = characterComponents.animator.GetLayerIndex("Heels");
+        if (heelsLayer != -1)
+        {
+            characterComponents.animator.SetLayerWeight(heelsLayer, maxHeelHeight);
+        }
+    }
+
     void UpdateEquipment(string id, bool status) 
     {
         if (ResourcesManager.Instance.ClothObjects.ContainsKey(id)) 
@@ -1305,7 +1418,7 @@ public class Character : MonoBehaviour
 
                 AsyncOperationHandle<GameObject> loadHandle = clothObject.assetReference.LoadAssetAsync<GameObject>();
 
-                EquipmentObject equipmentObject = new EquipmentObject(loadHandle);
+                EquipmentObject equipmentObject = new EquipmentObject(loadHandle, clothObject);
 
                 inventory.equipmentObjects.Add(id, equipmentObject);
 
@@ -1323,7 +1436,7 @@ public class Character : MonoBehaviour
                     }
                 };
             }
-            else if (inventory.equipmentObjects.TryGetValue(id, out EquipmentObject equipmentObject))
+            else if (inventory.equipmentObjects.TryGetValue(id, out EquipmentObject equipmentObject) && !status)
             {
                 ResourcesManager.Instance.ClothObjects.TryGetValue(id, out ClothObject clothObject);
 
@@ -1338,6 +1451,25 @@ public class Character : MonoBehaviour
 
                 inventory.equipmentObjects.Remove(id);
             }
+        }
+    
+        UpdateHeels();
+    }
+
+    void UpdateBehavior(string field, bool status, bool lastStatus)
+    {
+        print($"{field} {status}");
+        switch (field)
+        {
+            case "Nymphomaniac":
+
+                break;
+            case "Nudist":
+                characterComponents?.animator.SetBool("Nudist", status);
+                break;
+            case "Myopia":
+
+                break;
         }
     }
 
@@ -1362,9 +1494,15 @@ public class Character : MonoBehaviour
         inventory.OnEquipmentUpdated += UpdateEquipment;
         inventory.OnToolEquipped += ToolEquipped;
 
+        description.personality.OnPersonalityUpdated += UpdateBehavior;
+
         foreach (ItemsStack item in inventory.equipment)
         {
             UpdateEquipment(item.id, true);
+        }
+        foreach (var (field, value) in description.personality.GetAllFields())
+        {
+            UpdateBehavior(field, value, false);
         }
 
         characterComponents.waterPhysics.InWaterChange += (status) => 
@@ -1439,9 +1577,7 @@ public class Character : MonoBehaviour
             animator.SetFloat("Speed", characterComponents.rigidBody.velocity.magnitude);
             animator.SetBool("Swim", characterState.HasState(State.Swim));
             animator.SetBool("Freefall", characterState.HasState(State.Freefall));
-
-            characterComponents.bodyTexture?.CheckAndCompose();
-            characterComponents.headTexture?.CheckAndCompose();
+            animator.SetInteger("ClothsCount", inventory.equipment.Count);
         }
     }
 

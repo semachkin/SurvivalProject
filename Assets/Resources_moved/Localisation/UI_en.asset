@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 115603527951831040
-    m_Localized: Personality
+    m_Localized: Behavior
     m_Metadata:
       m_Items: []
   - m_Id: 116407575311405056
@@ -148,6 +148,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 117000188544536576
     m_Localized: Scene settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117720797272461312
+    m_Localized: Change view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117721534563995648
+    m_Localized: Clothes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117721599894474752
+    m_Localized: Underwear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117721664482562048
+    m_Localized: Scene light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117839207088115712
+    m_Localized: Hands and feet
     m_Metadata:
       m_Items: []
   references:

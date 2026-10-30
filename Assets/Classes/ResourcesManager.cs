@@ -148,6 +148,7 @@ public class ResourcesManager : MonoBehaviour
     public class UISounds
     {
         public AudioSource click;
+        public AudioSource slide;
     }
 
     public GlobalConfig globalConfig;

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1292c8939bf22c2428afb7910a10c44d
+guid: 3b05c8e3606d94545a563e580c7ef98c
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -25,8 +25,8 @@ ModelImporter:
     importAnimatedCustomProperties: 0
     importConstraints: 0
     animationCompression: 3
-    animationRotationError: 0.5
-    animationPositionError: 0.5
+    animationRotationError: 1
+    animationPositionError: 1
     animationScaleError: 0.5
     animationWrapMode: 0
     extraExposedTransformPaths: []
@@ -36,7 +36,7 @@ ModelImporter:
       name: Idle
       takeName: Idle
       internalID: -3100369314251171874
-      firstFrame: 0
+      firstFrame: 1
       lastFrame: 833
       wrapMode: 0
       orientationOffsetY: 0
@@ -44,6 +44,221 @@ ModelImporter:
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: rig
+        weight: 1
+      - path: rig/arm.IK.L
+        weight: 0
+      - path: rig/arm.IK.R
+        weight: 0
+      - path: rig/forearm.IK.L
+        weight: 0
+      - path: rig/forearm.IK.R
+        weight: 0
+      - path: rig/knee.IK.L
+        weight: 0
+      - path: rig/knee.IK.R
+        weight: 0
+      - path: rig/root
+        weight: 1
+      - path: rig/root/shoe.L
+        weight: 1
+      - path: rig/root/shoe.R
+        weight: 1
+      - path: rig/root/spine
+        weight: 1
+      - path: rig/root/spine/butt.L
+        weight: 0
+      - path: rig/root/spine/butt.R
+        weight: 0
+      - path: rig/root/spine/spine.001
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.L
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.L/breast.L.001
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.R
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.R/breast.R.001
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/brows_angry
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eye.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eye.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eyelids.L
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eyelids.R
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/glasses
+        weight: 0
+      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/mouth
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L/f_index.02.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L/f_index.02.L/f_index.03.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L/f_middle.02.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L/f_middle.02.L/f_middle.03.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L/f_pinky.02.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L/f_pinky.02.L/f_pinky.03.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L/f_ring.02.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L/f_ring.02.L/f_ring.03.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L/thumb.02.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L/thumb.02.L/thumb.03.L
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R/f_index.02.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R/f_index.02.R/f_index.03.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R/f_middle.02.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R/f_middle.02.R/f_middle.03.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R/f_pinky.02.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R/f_pinky.02.R/f_pinky.03.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R/f_ring.02.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R/f_ring.02.R/f_ring.03.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R/thumb.02.R
+        weight: 1
+      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R/thumb.02.R/thumb.03.R
+        weight: 1
+      - path: rig/root/spine/thigh.L
+        weight: 1
+      - path: rig/root/spine/thigh.L/shin.L
+        weight: 1
+      - path: rig/root/spine/thigh.L/shin.L/foot.L
+        weight: 1
+      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L
+        weight: 1
+      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_index.L
+        weight: 0
+      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_middle.L
+        weight: 0
+      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_pinky.L
+        weight: 0
+      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_ring.L
+        weight: 0
+      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_thumb.L
+        weight: 0
+      - path: rig/root/spine/thigh.R
+        weight: 1
+      - path: rig/root/spine/thigh.R/shin.R
+        weight: 1
+      - path: rig/root/spine/thigh.R/shin.R/foot.R
+        weight: 1
+      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R
+        weight: 1
+      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_index.R
+        weight: 0
+      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_middle.R
+        weight: 0
+      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_pinky.R
+        weight: 0
+      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_ring.R
+        weight: 0
+      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_thumb.R
+        weight: 0
+      - path: rig/spine.IK
+        weight: 0
+      - path: rig/toe.IK.L
+        weight: 0
+      - path: rig/toe.IK.L/toe.IK.Pivot.L
+        weight: 0
+      - path: rig/toe.IK.L/toe.IK.Pivot.L/foot.IK.L
+        weight: 0
+      - path: rig/toe.IK.R
+        weight: 0
+      - path: rig/toe.IK.R/toe.IK.Pivot.R
+        weight: 0
+      - path: rig/toe.IK.R/toe.IK.Pivot.R/foot.IK.R
+        weight: 0
+      maskType: 0
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: HighHeels
+      takeName: HighHeels
+      internalID: 580376455660466721
+      firstFrame: 0
+      lastFrame: 1
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 1
       loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 1
@@ -250,20 +465,20 @@ ModelImporter:
         weight: 1
       maskType: 1
       maskSource: {fileID: 31900000, guid: ef6db9b85f9be704983f3c02f35dd954, type: 2}
-      additiveReferencePoseFrame: 0
+      additiveReferencePoseFrame: 1
     - serializedVersion: 16
-      name: HighHeels
-      takeName: HighHeels
-      internalID: 580376455660466721
-      firstFrame: 0
-      lastFrame: 1
+      name: IdleNaked
+      takeName: IdleNaked
+      internalID: -8846749674882990848
+      firstFrame: 1
+      lastFrame: 629
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
       cycleOffset: 0
       loop: 0
-      hasAdditiveReferencePose: 1
-      loopTime: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 1
       loopBlendPositionY: 1
@@ -276,200 +491,10 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events: []
-      transformMask:
-      - path: 
-        weight: 1
-      - path: Body
-        weight: 1
-      - path: Head
-        weight: 1
-      - path: rig
-        weight: 1
-      - path: rig/arm.IK.L
-        weight: 0
-      - path: rig/arm.IK.R
-        weight: 0
-      - path: rig/forearm.IK.L
-        weight: 0
-      - path: rig/forearm.IK.R
-        weight: 0
-      - path: rig/knee.IK.L
-        weight: 0
-      - path: rig/knee.IK.R
-        weight: 0
-      - path: rig/root
-        weight: 1
-      - path: rig/root/shoe.L
-        weight: 1
-      - path: rig/root/shoe.R
-        weight: 1
-      - path: rig/root/spine
-        weight: 1
-      - path: rig/root/spine/butt.L
-        weight: 1
-      - path: rig/root/spine/butt.R
-        weight: 1
-      - path: rig/root/spine/spine.001
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.L/breast.L.001
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/breast.R/breast.R.001
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/brows_angry
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eye.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eye.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eyelids.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/eyelids.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/glasses
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/neck/head/mouth
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L/f_index.02.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_index.01.L/f_index.02.L/f_index.03.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L/f_middle.02.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_middle.01.L/f_middle.02.L/f_middle.03.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L/f_pinky.02.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_pinky.01.L/f_pinky.02.L/f_pinky.03.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L/f_ring.02.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/f_ring.01.L/f_ring.02.L/f_ring.03.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L/thumb.02.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.L/upper_arm.L/forearm.L/hand.L/thumb.01.L/thumb.02.L/thumb.03.L
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R/f_index.02.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_index.01.R/f_index.02.R/f_index.03.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R/f_middle.02.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_middle.01.R/f_middle.02.R/f_middle.03.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R/f_pinky.02.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_pinky.01.R/f_pinky.02.R/f_pinky.03.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R/f_ring.02.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/f_ring.01.R/f_ring.02.R/f_ring.03.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R/thumb.02.R
-        weight: 1
-      - path: rig/root/spine/spine.001/spine.002/spine.003/shoulder.R/upper_arm.R/forearm.R/hand.R/thumb.01.R/thumb.02.R/thumb.03.R
-        weight: 1
-      - path: rig/root/spine/thigh.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_index.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_middle.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_pinky.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_ring.L
-        weight: 1
-      - path: rig/root/spine/thigh.L/shin.L/foot.L/toe.L/toe_thumb.L
-        weight: 1
-      - path: rig/root/spine/thigh.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_index.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_middle.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_pinky.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_ring.R
-        weight: 1
-      - path: rig/root/spine/thigh.R/shin.R/foot.R/toe.R/toe_thumb.R
-        weight: 1
-      - path: rig/spine.IK
-        weight: 0
-      - path: rig/toe.IK.L
-        weight: 0
-      - path: rig/toe.IK.L/toe.IK.Pivot.L
-        weight: 0
-      - path: rig/toe.IK.L/toe.IK.Pivot.L/foot.IK.L
-        weight: 1
-      - path: rig/toe.IK.R
-        weight: 0
-      - path: rig/toe.IK.R/toe.IK.Pivot.R
-        weight: 0
-      - path: rig/toe.IK.R/toe.IK.Pivot.R/foot.IK.R
-        weight: 1
-      maskType: 1
-      maskSource: {fileID: 31900000, guid: ef6db9b85f9be704983f3c02f35dd954, type: 2}
-      additiveReferencePoseFrame: 1
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
     isReadable: 0
   meshes:
     lODScreenPercentages: []

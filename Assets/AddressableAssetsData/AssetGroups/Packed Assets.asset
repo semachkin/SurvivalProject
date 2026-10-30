@@ -38,12 +38,26 @@ MonoBehaviour:
     - hair
     - meshes
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 378f30c57e6481748b8c9a0268540a18
+    m_Address: Assets/Resources_moved/CroppedTextures/Freckles1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - croppedtextures
+    - facemakeup
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3abe8854a60767243aa30aae71391d25
     m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil7.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pupils
     - textures
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 437c52bfcd2d71e47929d43f1f50dc6d
+    m_Address: Assets/Resources_moved/Prefabs/Hairs/Hair2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - hair
+    - meshes
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4db60f9d76fe986428411e4d5aa4334c
     m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil9.png
@@ -94,12 +108,26 @@ MonoBehaviour:
     - pupils
     - textures
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bec125a20c96d444d8ce8f2bf91f7979
+    m_Address: Assets/Resources_moved/CroppedTextures/Makeup2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - croppedtextures
+    - facemakeup
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bec73f971ff13754d9cc5775afc65ebb
     m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil92.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pupils
     - textures
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf81eec6528ecc3438b890db2b9a8877
+    m_Address: Assets/Resources_moved/CroppedTextures/Nails2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - croppedtextures
+    - nails
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d5ff3e6a981a6aa479a438e834c8d03a
     m_Address: Assets/Import/Models/Characters/Textures/Pupils/Pupil8.png

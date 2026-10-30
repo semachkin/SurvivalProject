@@ -56,7 +56,7 @@ public class WaterPhysics : MonoBehaviour
 
         if (InWater != inWater)
         {
-            InWaterChange.Invoke(InWater);
+            InWaterChange?.Invoke(InWater);
             inWater = InWater;
         }
 

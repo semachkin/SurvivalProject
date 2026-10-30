@@ -19,4 +19,14 @@ public class ClothObject : ScriptableObject
     public string id;
 
     public BodyBoneTreeModifier[] boneTreeModifiers;
+
+    public enum ClothType
+    {
+        Other,
+        Heels
+    }
+
+    public ClothType type;
+
+    public float heelsHeight;
 }

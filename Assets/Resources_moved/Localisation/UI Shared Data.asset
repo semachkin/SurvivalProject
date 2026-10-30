@@ -147,6 +147,26 @@ MonoBehaviour:
     m_Key: scenesettings
     m_Metadata:
       m_Items: []
+  - m_Id: 117720797272461312
+    m_Key: mark0ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117721534563995648
+    m_Key: clothestogglece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117721599894474752
+    m_Key: underweartogglece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117721664482562048
+    m_Key: lighttogglece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117839207088115712
+    m_Key: handsButton_ce
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

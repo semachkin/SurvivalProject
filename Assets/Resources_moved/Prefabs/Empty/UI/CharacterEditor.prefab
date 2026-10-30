@@ -92,12 +92,31 @@ MonoBehaviour:
       headSliders:
         keys: []
         values: []
-      hairId: 0
+      personality:
+        Nudist: 0
+        Nymphomaniac: 0
+        Myopia: 0
+      hairId: 1
       colorSlots:
-        slots: []
+        slots:
+        - {r: 0.09433961, g: 0.090334624, b: 0.090334624, a: 1}
+        - {r: 0.91764706, g: 0.54509807, b: 0.45490196, a: 0.49019608}
+        - {r: 0.91764706, g: 0.54509807, b: 0.45490196, a: 0.49019608}
+        - {r: 0.91764706, g: 0.54509807, b: 0.45490196, a: 0.49019608}
+        - {r: 0.7647059, g: 0.32941177, b: 0.27058825, a: 1}
+        - {r: 1, g: 0.61960787, b: 0.6509804, a: 1}
+        - {r: 0.49803922, g: 0.3137255, b: 0.30980393, a: 1}
+        - {r: 1, g: 0.6, b: 0.4862745, a: 1}
+        - {r: 0.85490197, g: 0.31764707, b: 0.31764707, a: 1}
+        - {r: 0, g: 0, b: 0, a: 1}
+        - {r: 0, g: 0, b: 0, a: 1}
+        - {r: 1, g: 0.80784315, b: 0.6431373, a: 1}
+        - {r: 1, g: 1, b: 1, a: 1}
+      textureSlots:
+        slots: 050000000500000000000000
   slidersListTemplate: {fileID: 9197481963319205126, guid: 850dff4eca8183f418f7b2fc051a72e9, type: 3}
   fields:
-    keys: 00000000010000000300000002000000
+    keys: 000000000100000003000000020000000800000004000000050000000600000007000000
     values:
     - list:
       - type: 1
@@ -105,123 +124,435 @@ MonoBehaviour:
         sliderType: 1
         shapeKey: Boobs
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: butt
         sliderType: 1
         shapeKey: Butt
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: thighs
         sliderType: 1
         shapeKey: Thighs
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: hips
         sliderType: 1
         shapeKey: Hips_Size
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: hipsbone
         sliderType: 1
         shapeKey: Hips_Bone
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: legsspread
         sliderType: 1
         shapeKey: Legs_Spread
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: kneespread
         sliderType: 1
         shapeKey: Knee_Spread
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: innerthigh
         sliderType: 1
         shapeKey: Inner_Thigh
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: assapple
         sliderType: 1
         shapeKey: Ass_Apple
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
     - list:
       - type: 1
         localizationId: nosewidth
         sliderType: 0
         shapeKey: Nose_Width
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: noseheight
         sliderType: 0
         shapeKey: Nose_Height
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: noselength
         sliderType: 0
         shapeKey: Nose_Length
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: nosetipheight
         sliderType: 0
         shapeKey: NoseTip_Height
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: nosetipsize
         sliderType: 0
         shapeKey: NoseTip_Size
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: mouthheight
         sliderType: 0
         shapeKey: Mouth_Height
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: browswidth
         sliderType: 0
         shapeKey: Brows_Width
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: browsheight
         sliderType: 0
         shapeKey: Brows_Height
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
+      - type: 3
+        localizationId: browscolor
+        sliderType: 0
+        shapeKey: Brows_Height
+        colorSlot: 11
+        textureSlot: 0
+        personalityField: 
     - list:
       - type: 20
         localizationId: hair
         sliderType: 0
         shapeKey: 
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 2
         localizationId: haircolor
         sliderType: 0
         shapeKey: 
         colorSlot: 1
+        textureSlot: 0
+        personalityField: 
     - list:
       - type: 1
         localizationId: eyesdistance
         sliderType: 0
         shapeKey: Eyes_Distance
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: eyelidsincline
         sliderType: 0
         shapeKey: Eyelids_Incline
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: eyesincline
         sliderType: 0
         shapeKey: Eyes_Incline
         colorSlot: 0
+        textureSlot: 0
+        personalityField: 
       - type: 1
         localizationId: pupil
         sliderType: 0
         shapeKey: Pupil_Small
         colorSlot: 0
-      - type: 36
-        localizationId: pupiltexture
+        textureSlot: 0
+        personalityField: 
+      - type: 100
+        localizationId: pupiltextureleft
         sliderType: 0
         shapeKey: 
         colorSlot: 0
+        textureSlot: 1
+        personalityField: 
+      - type: 100
+        localizationId: pupiltextureright
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 0
+        textureSlot: 2
+        personalityField: 
+      - type: 3
+        localizationId: eyelashescolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 10
+        textureSlot: 0
+        personalityField: 
+    - list:
+      - type: 326
+        localizationId: nails
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 13
+        textureSlot: 3
+        personalityField: 
+    - list:
+      - type: 2
+        localizationId: skincolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 12
+        textureSlot: 0
+        personalityField: 
+      - type: 3
+        localizationId: buttredness
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 2
+        textureSlot: 0
+        personalityField: 
+      - type: 3
+        localizationId: shouldersredness
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 3
+        textureSlot: 0
+        personalityField: 
+      - type: 3
+        localizationId: bucredness
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 4
+        textureSlot: 0
+        personalityField: 
+      - type: 2
+        localizationId: nipplescolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 5
+        textureSlot: 0
+        personalityField: 
+      - type: 2
+        localizationId: vaginacolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 6
+        textureSlot: 0
+        personalityField: 
+      - type: 2
+        localizationId: analcolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 7
+        textureSlot: 0
+        personalityField: 
+    - list:
+      - type: 3
+        localizationId: lipscolor
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 8
+        textureSlot: 0
+        personalityField: 
+      - type: 3
+        localizationId: faceredness
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 9
+        textureSlot: 0
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 20
+        textureSlot: 20
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 21
+        textureSlot: 21
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 22
+        textureSlot: 22
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 23
+        textureSlot: 23
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 24
+        textureSlot: 24
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 25
+        textureSlot: 25
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 26
+        textureSlot: 26
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 27
+        textureSlot: 27
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 28
+        textureSlot: 28
+        personalityField: 
+      - type: 199
+        localizationId: makeupslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 29
+        textureSlot: 29
+        personalityField: 
+    - list:
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 100
+        textureSlot: 100
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 101
+        textureSlot: 101
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 102
+        textureSlot: 102
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 103
+        textureSlot: 103
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 104
+        textureSlot: 104
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 105
+        textureSlot: 105
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 106
+        textureSlot: 106
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 107
+        textureSlot: 107
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 108
+        textureSlot: 108
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 109
+        textureSlot: 109
+        personalityField: 
+      - type: 583
+        localizationId: bodytatsslot
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 110
+        textureSlot: 110
+        personalityField: 
+    - list:
+      - type: 1032
+        localizationId: nudistbool
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 0
+        textureSlot: 0
+        personalityField: Nudist
+      - type: 1032
+        localizationId: nymphomaniacbool
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 0
+        textureSlot: 0
+        personalityField: Nymphomaniac
+      - type: 1032
+        localizationId: myopiabool
+        sliderType: 0
+        shapeKey: 
+        colorSlot: 0
+        textureSlot: 0
+        personalityField: Myopia
   currentCharacter: {fileID: 0}
   currentScene: {fileID: 0}

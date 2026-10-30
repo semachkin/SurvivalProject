@@ -12,6 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 883f93cc01f69df438b3d55de1e0bef3, type: 3}
   m_Name: Hair2
   m_EditorClassIdentifier: 
-  Dumping: 0.746
-  Stiffness: 3
-  Mass: 0.1
+  Dumping: 0.21
+  Stiffness: 3.8
+  Mass: 24.8
+  Elasticity: 1
+  Slipping: 0
+  Elastic: 0
+  ConstMaxAngle: 1
+  maxAngles:
+  - 0
+  minStretch: 0.733
+  maxStretch: 1

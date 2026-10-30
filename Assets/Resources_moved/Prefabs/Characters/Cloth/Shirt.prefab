@@ -228,6 +228,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0.35
       driver: 1
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys:
       - key: Boobs_Big
@@ -273,6 +274,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0.33
       driver: 1
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys:
       - key: Butt_Big
@@ -300,6 +302,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0.25
       driver: 1
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys:
       - key: Thighs_Big
@@ -326,9 +329,28 @@ MonoBehaviour:
       value: 0.66
       drivedValue: 0
       appliedValue: 0.66
-      driver: 0
+      driver: 1
+      changeDriverShape: 1
       mapping: 0
-      drivedShapeKeys: []
+      drivedShapeKeys:
+      - key: Hips_Big
+        value: 0
+        driverRange:
+          Min: 0
+          Max: 1
+        range:
+          Min: 0
+          Max: 1
+        mapping: 0
+      - key: Hips_Small
+        value: 0
+        driverRange:
+          Min: -1
+          Max: 0
+        range:
+          Min: 0
+          Max: 1
+        mapping: 1
     - range:
         Min: -0.5
         Max: 0.5
@@ -336,6 +358,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0.5
       driver: 0
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys: []
     - range:
@@ -345,6 +368,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0
       driver: 0
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys: []
     - range:
@@ -354,6 +378,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0
       driver: 0
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys: []
     - range:
@@ -363,6 +388,7 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0
       driver: 0
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys: []
     - range:
@@ -372,5 +398,6 @@ MonoBehaviour:
       drivedValue: 0
       appliedValue: 0
       driver: 0
+      changeDriverShape: 0
       mapping: 0
       drivedShapeKeys: []

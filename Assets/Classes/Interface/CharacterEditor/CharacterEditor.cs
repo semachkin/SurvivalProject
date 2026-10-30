@@ -32,7 +32,8 @@ public class CharacterEditor : UIMenuParent
         BodyColors,
         Makeup,
         Tats,
-        Personality
+        Personality,
+        Hands
     };
 
     [System.Flags]
@@ -48,12 +49,14 @@ public class CharacterEditor : UIMenuParent
         Makeup_i = 128,
         Nails_i = 256,
         Tats_i = 512,
+        Personality_i = 1024,
         ColorRGBA = Slider | ColorRGB,
         Hair = Hair_i | Int,
         Pupil = Pupil_i | Int | Texture,
         Makeup = Makeup_i | Int | Texture | ColorRGBA,
-        Nails = Nails_i | Int | Texture,
-        Tats = Tats_i | Int | Texture
+        Nails = Nails_i | Int | Texture | ColorRGB,
+        Tats = Tats_i | Int | Texture | ColorRGBA,
+        Personality = Personality_i | Bool
     };
 
     [System.Serializable]
@@ -68,6 +71,8 @@ public class CharacterEditor : UIMenuParent
         public int colorSlot;
         [Header("Texture")]
         public int textureSlot;
+        [Header("Personality")]
+        public string personalityField;
     }
     [System.Serializable]
     public class FieldsGroupSerialized
@@ -135,7 +140,7 @@ public class CharacterEditor : UIMenuParent
 
             OnColorChanged += nc => {
                 _color = nc;
-                button.style.backgroundColor = color;
+                button.style.backgroundColor = color.RGB();
             };
 
             OnColorChanged?.Invoke(Color.white);
@@ -223,18 +228,26 @@ public class CharacterEditor : UIMenuParent
                 {FieldType.Slider, element.Q("slider")},
                 {FieldType.Int, element.Q("int")},
                 {FieldType.ColorRGB, element.Q("color")},
+                {FieldType.Bool, element.Q("toggle")},
             };
 
             Slider slider = null;
             SliderIntField intslider = null;
             ColorField color = null;
+            Toggle toggle = null;
 
             foreach (var (type, el) in elements)
             {
                 el.style.display = field.type.HasFlag(type) ? DisplayStyle.Flex : DisplayStyle.None;
             }
         
-            if (field.type.HasFlag(FieldType.Int))
+            if (field.type.HasFlag(FieldType.Bool))
+            {
+                toggle = elements[FieldType.Bool] as Toggle;
+
+                localizationElement = new ToggleText(toggle);
+            }
+            else if (field.type.HasFlag(FieldType.Int))
             {
                 intslider = new SliderIntField(elements[FieldType.Int]);
 
@@ -255,6 +268,51 @@ public class CharacterEditor : UIMenuParent
                     unbindAction = () => intslider.sliderint.UnregisterValueChangedCallback(intChangeEvt);
 
                     intslider.value = currentCharacter.description.textureSlots[field.textureSlot];
+
+                    if (field.type.HasFlag(FieldType.ColorRGBA))
+                    {
+                        color = new ColorField(elements[FieldType.ColorRGB]);
+                        slider = elements[FieldType.Slider] as Slider;
+
+                        color.color = currentCharacter.description.colorSlots[field.colorSlot];
+
+                        ColorMenu.ColorChanged colorChanged3 = newColor => {
+                            newColor = newColor.RGB(slider.value);
+
+                            currentCharacter.description.colorSlots[field.colorSlot] = newColor;
+                            currentCharacter.UpdateColorSlots(field.colorSlot);
+                        };
+
+                        EventCallback<ChangeEvent<float>> floatChangeEvt3 = evt => {
+                            Color newColor = color.color.RGB(slider.value);
+
+                            currentCharacter.description.colorSlots[field.colorSlot] = newColor;
+                            currentCharacter.UpdateColorSlots(field.colorSlot);
+                        };
+
+                        slider.RegisterValueChangedCallback(floatChangeEvt3);
+
+                        color.OnColorChanged += colorChanged3;
+
+                        Action lastUnbindAction = unbindAction;
+
+                        unbindAction = () => {
+                            color.OnColorChanged -= colorChanged3;
+                            color.UnregisterEvents();
+
+                            slider.UnregisterValueChangedCallback(floatChangeEvt3);
+
+                            lastUnbindAction?.Invoke();
+                        };
+
+                        sideLocalisationAction = () => {
+                            color.label.text = localizedStrings.GetCharacterLocalisation($"{field.localizationId}_color").GetLocalizedString();
+                            slider.label = localizedStrings.GetCharacterLocalisation($"{field.localizationId}_alpha").GetLocalizedString();
+                        };
+
+                        slider.value = currentCharacter.description.colorSlots[field.colorSlot].a;
+
+                    }
                 }
             }
             else if (field.type.HasFlag(FieldType.ColorRGB))
@@ -274,50 +332,59 @@ public class CharacterEditor : UIMenuParent
 
             switch (field.type)
             {
-                case FieldType.Makeup:
-                    slider = elements[FieldType.Slider] as Slider;
+                case FieldType.Personality:
+
+                    EventCallback<ChangeEvent<bool>> boolChangeEvt = evt => {
+                        if (currentCharacter != null)
+                        {
+                            currentCharacter.description.personality[field.personalityField] = toggle.value;
+                        }
+                    };
+
+                    toggle.RegisterValueChangedCallback(boolChangeEvt);
+
+                    unbindAction = () => toggle.UnregisterValueChangedCallback(boolChangeEvt);
+
+                    toggle.value = currentCharacter.description.personality[field.personalityField];
+
+                    break;
+                case FieldType.Nails:
+                    intslider.lowValue = 0;
+                    intslider.highValue = ResourcesManager.Instance.nailsTextures.Count-1;
+
                     color = new ColorField(elements[FieldType.ColorRGB]);
 
-                    intslider.lowValue = 0;
-                    intslider.highValue = ResourcesManager.Instance.faceMakeupTextures.Count;
-
-                    color.color = currentCharacter.description.colorSlots[field.colorSlot];
-
                     ColorMenu.ColorChanged colorChanged3 = newColor => {
-                        newColor = newColor.RGB(slider.value);
+                        newColor = newColor.RGB();
 
                         currentCharacter.description.colorSlots[field.colorSlot] = newColor;
                         currentCharacter.UpdateColorSlots(field.colorSlot);
                     };
-
-                    EventCallback<ChangeEvent<float>> floatChangeEvt3 = evt => {
-                        Color newColor = color.color.RGB(slider.value);
-
-                        currentCharacter.description.colorSlots[field.colorSlot] = newColor;
-                        currentCharacter.UpdateColorSlots(field.colorSlot);
-                    };
-
-                    slider.RegisterValueChangedCallback(floatChangeEvt3);
-
-                    color.OnColorChanged += colorChanged3;
 
                     Action lastUnbindAction = unbindAction;
+
+                    color.OnColorChanged += colorChanged3;
 
                     unbindAction = () => {
                         color.OnColorChanged -= colorChanged3;
                         color.UnregisterEvents();
-
-                        slider.UnregisterValueChangedCallback(floatChangeEvt3);
 
                         lastUnbindAction?.Invoke();
                     };
 
                     sideLocalisationAction = () => {
                         color.label.text = localizedStrings.GetCharacterLocalisation($"{field.localizationId}_color").GetLocalizedString();
-                        slider.label = localizedStrings.GetCharacterLocalisation($"{field.localizationId}_alpha").GetLocalizedString();
                     };
 
-                    slider.value = currentCharacter.description.colorSlots[field.colorSlot].a;
+                    break;
+                case FieldType.Tats:
+                    intslider.lowValue = 0;
+                    intslider.highValue = ResourcesManager.Instance.bodyTatsTextures.Count;
+
+                    break;
+                case FieldType.Makeup:
+                    intslider.lowValue = 0;
+                    intslider.highValue = ResourcesManager.Instance.faceMakeupTextures.Count;
 
                     break;
                 case FieldType.Pupil:
@@ -448,6 +515,7 @@ public class CharacterEditor : UIMenuParent
             {FieldGroup.Head, root.Q("headButton") as Button},
             {FieldGroup.Hair, root.Q("hairButton") as Button},
             {FieldGroup.Eyes, root.Q("eyesButton") as Button},
+            {FieldGroup.Hands, root.Q("handsButton") as Button},
             {FieldGroup.BodyColors, root.Q("bodyCButton") as Button},
             {FieldGroup.Makeup, root.Q("makeupButton") as Button},
             {FieldGroup.Tats, root.Q("tatsButton") as Button},
@@ -510,6 +578,10 @@ public class CharacterEditor : UIMenuParent
         EscapeMenu.ConnectLocalizations(new List<(object Element, string id)> {
             (settings.Q("title") as TextElement, "scenesettings"),
             (donebutton , "done"),
+            (root.Q("topbar").Q("mark0").Q("text") as TextElement , "mark0ce"),
+            (new ToggleText(clothesToggle) , "clothestogglece"),
+            (new ToggleText(underwearToggle) , "underweartogglece"),
+            (new ToggleText(lightToggle) , "lighttogglece")
         });
     }
 

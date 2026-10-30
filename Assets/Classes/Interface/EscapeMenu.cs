@@ -52,6 +52,45 @@ namespace UILabelElements
         [HideInInspector]
         public UIDocument document;
 
+        public const float soundsCooldownTime = 0.06f;
+
+        float lastSoundTime = 0;
+
+        void TryPlaySound(AudioSource sound)
+        {
+            if (Time.unscaledTime < lastSoundTime + soundsCooldownTime) return;
+
+            sound.Play();
+
+            lastSoundTime = Time.unscaledTime;
+        }
+
+        public void InitializeAudio()
+        {
+            ResourcesManager.UISounds sounds = ResourcesManager.Instance.uiSounds;
+
+            VisualElement root = document.rootVisualElement;
+
+            root.RegisterCallback<ClickEvent>(evt => {
+                if (evt.target is Button)
+                {
+                    sounds.click.Play();
+                }
+            });
+            root.RegisterCallback<ChangeEvent<float>>(evt => {
+                if (evt.target is Slider)
+                {
+                    TryPlaySound(sounds.slide);
+                }
+            });
+            root.RegisterCallback<ChangeEvent<int>>(evt => {
+                if (evt.target is SliderInt)
+                {
+                    TryPlaySound(sounds.slide);
+                }
+            });
+        }
+
         bool _visible;
         public virtual bool Visible 
         {
@@ -73,7 +112,7 @@ namespace UILabelElements
 
             globalConfig = ResourcesManager.Instance.globalConfig;
 
-            EscapeMenu.InitializeAudio(document);
+            InitializeAudio();
         }
     }
 }
@@ -156,24 +195,6 @@ public class EscapeMenu : UIMenuParent
                 EscapeMenu.ConnectLocalization(item.Element as TextElement, item.id);
             }
         }
-    }
-
-    public static void InitializeAudio(UIDocument document)
-    {
-        ResourcesManager.UISounds sounds = ResourcesManager.Instance.uiSounds;
-
-        document.rootVisualElement.Query<Button>().ToList().ForEach(x => {
-
-            x.RegisterCallback<ClickEvent>(evt => {
-                sounds.click.Play();
-            });
-            x.RegisterCallback<MouseEnterEvent>(evt => {
-                
-            });
-            x.RegisterCallback<MouseLeaveEvent>(evt => {
-                
-            });
-        });
     }
 
     public class Menu

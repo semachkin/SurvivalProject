@@ -277,9 +277,27 @@ MonoBehaviour:
       value: 0.66
       drivedValue: 0
       appliedValue: 0.66
-      driver: 0
+      driver: 1
       mapping: 0
-      drivedShapeKeys: []
+      drivedShapeKeys:
+      - key: Hips_Big
+        value: 0
+        driverRange:
+          Min: 0
+          Max: 1
+        range:
+          Min: 0
+          Max: 1
+        mapping: 0
+      - key: Hips_Small
+        value: 0
+        driverRange:
+          Min: -1
+          Max: 0
+        range:
+          Min: 0
+          Max: 1
+        mapping: 1
     - range:
         Min: -0.5
         Max: 0.5

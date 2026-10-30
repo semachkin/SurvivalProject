@@ -31,6 +31,11 @@ public class CharacterEditorScene : MonoBehaviour
     {
         float wheelDelta = Input.mouseScrollDelta.y;
 
+		if (Input.GetKey(KeyCode.RightArrow))
+			wheelDelta += 0.5f;
+		if (Input.GetKey(KeyCode.LeftArrow))
+			wheelDelta -= 0.5f;
+
         int viewDelta = 0;
 		if (Input.GetKey(KeyCode.DownArrow))
 			viewDelta += 1;

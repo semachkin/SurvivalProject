@@ -199,6 +199,42 @@ MonoBehaviour:
     m_Key: makeupslot_alpha
     m_Metadata:
       m_Items: []
+  - m_Id: 3571865936842752
+    m_Key: bodytatsslot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3571934316580864
+    m_Key: bodytatsslot_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3572042466709504
+    m_Key: bodytatsslot_alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3667839300521984
+    m_Key: nails
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3667869088468992
+    m_Key: nails_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3692752077967360
+    m_Key: nymphomaniacbool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3692807774130176
+    m_Key: nudistbool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3692859783499776
+    m_Key: myopiabool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3956815890599936
+    m_Key: eyelidsclose
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
