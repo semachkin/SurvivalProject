@@ -72,6 +72,15 @@ public class Character : MonoBehaviour
             }
         }
 
+        public void destroy()
+        {
+            Destroy(obj);
+
+            if (loadHandle.IsValid())
+            {
+                Addressables.Release(loadHandle);
+            }
+        }
 
         public EquipmentObject(AsyncOperationHandle<GameObject> loadHandle, ClothObject cloth) => (this.loadHandle, this.clothObject) = (loadHandle, cloth);
     }
@@ -803,6 +812,15 @@ public class Character : MonoBehaviour
             }
         }
 
+        public void destroy()
+        {
+            hair?.destroy();
+            penis?.destroy();
+
+            bodyTexture?.destroy();
+            headTexture?.destroy();
+        }
+
         public CharacterComponents(Transform transform, Character character)
         {
             GlobalConfig globalConfig = ResourcesManager.Instance.globalConfig;
@@ -1442,12 +1460,7 @@ public class Character : MonoBehaviour
 
                 description.bodySliders.SetBoneTreeModifiers(clothObject.boneTreeModifiers, false);
 
-                Destroy(equipmentObject.obj);
-
-                if (equipmentObject.loadHandle.IsValid())
-                {
-                    Addressables.Release(equipmentObject.loadHandle);
-                }
+                equipmentObject.destroy();
 
                 inventory.equipmentObjects.Remove(id);
             }
@@ -1458,7 +1471,6 @@ public class Character : MonoBehaviour
 
     void UpdateBehavior(string field, bool status, bool lastStatus)
     {
-        print($"{field} {status}");
         switch (field)
         {
             case "Nymphomaniac":
@@ -1653,6 +1665,16 @@ public class Character : MonoBehaviour
 
             characterComponents.rigidBody.AddForce(moveForce - horizontalVelocity, ForceMode.VelocityChange);
         }
+    }
+
+    void OnDestroy()
+    {
+        foreach (var (key, equipment) in inventory.equipmentObjects)
+        {
+            equipment.destroy();
+        }
+        
+        characterComponents.destroy();
     }
 
     public static void PlayRandomSound(AudioSource source, ResourcesManager.SoundClips sounds, int soundIdx = -1)

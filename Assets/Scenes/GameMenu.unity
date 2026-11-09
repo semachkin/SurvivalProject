@@ -287,6 +287,7 @@ Transform:
   - {fileID: 1560541801}
   - {fileID: 1371545898}
   - {fileID: 884031176}
+  - {fileID: 1457159433}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1432777245
@@ -346,6 +347,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 83b2aa390521c02458ac459878304aca, type: 3}
+--- !u!4 &1457159433 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+  m_PrefabInstance: {fileID: 1333571667570826474}
+  m_PrefabAsset: {fileID: 0}
 --- !u!82 &1483071190 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 7959807221721059342, guid: 5856316582782754ea857d0bb4704097, type: 3}
@@ -697,19 +703,68 @@ PrefabInstance:
       propertyPath: m_Name
       value: ColorMenu
       objectReference: {fileID: 0}
-    - target: {fileID: 8034843277201326694, guid: c6811ae7ba859dd4b8d88679e1b549e9, type: 3}
-      propertyPath: rootWidth
-      value: 173
-      objectReference: {fileID: 0}
-    - target: {fileID: 8034843277201326694, guid: c6811ae7ba859dd4b8d88679e1b549e9, type: 3}
-      propertyPath: rootHeight
-      value: 220
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6811ae7ba859dd4b8d88679e1b549e9, type: 3}
+--- !u!1001 &1333571667570826474
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1400803572}
+    m_Modifications:
+    - target: {fileID: 203089355222128149, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_Name
+      value: SelectMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328217294081391813, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 25037b141a1f7fb47bf6ed56e57c10b4, type: 3}
 --- !u!1001 &3431877111529745959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -779,82 +834,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1400803572}
     m_Modifications:
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.size
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[4].type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[6].type
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[7].type
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[2].shapeKey
-      value: Eyelids_Close
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[3].shapeKey
-      value: Eyes_Incline
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[4].shapeKey
-      value: Pupil_Small
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[2].colorSlot
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[6].colorSlot
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[7].colorSlot
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[4].textureSlot
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[5].textureSlot
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[6].textureSlot
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[2].localizationId
-      value: eyelidsclose
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[3].localizationId
-      value: eyesincline
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[4].localizationId
-      value: pupil
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[5].localizationId
-      value: pupiltextureleft
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[6].localizationId
-      value: pupiltextureright
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029711045257166878, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
-      propertyPath: fields.values.Array.data[3].list.Array.data[7].localizationId
-      value: eyelashescolor
-      objectReference: {fileID: 0}
     - target: {fileID: 3080816327209021504, guid: 82c9bb5eef471704db732975f07ac4af, type: 3}
       propertyPath: m_Name
       value: CharacterEditor

@@ -277,6 +277,13 @@ MonoBehaviour:
         textureSlot: 0
         personalityField: 
       - type: 1
+        localizationId: eyelidsclose
+        sliderType: 0
+        shapeKey: Eyelids_Close
+        colorSlot: 0
+        textureSlot: 0
+        personalityField: 
+      - type: 1
         localizationId: eyesincline
         sliderType: 0
         shapeKey: Eyes_Incline

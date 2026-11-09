@@ -167,6 +167,10 @@ MonoBehaviour:
     m_Key: handsButton_ce
     m_Metadata:
       m_Items: []
+  - m_Id: 118952505099538432
+    m_Key: selectname
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

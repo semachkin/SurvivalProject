@@ -198,9 +198,24 @@ public class CharacterEditor : UIMenuParent
         }
     }
 
-    Action<Character.CharacterSerialized> currentListener;
+    Action<Character> currentListener;
 
     Toggle clothesToggle, underwearToggle, lightToggle;
+
+    public void CompleteSession()
+    {
+        currentListener?.Invoke(currentCharacter);
+
+        UnloadAssets();
+
+        if (currentScene != null)
+        {
+            Destroy(currentScene.gameObject);
+            currentScene = null;
+        }
+
+        Visible = false;
+    }
 
     public void InitializeDocument()
     {
@@ -568,11 +583,10 @@ public class CharacterEditor : UIMenuParent
         Button donebutton = root.Q("doneButton") as Button;
 
         donebutton.RegisterCallback<ClickEvent>(evt => {
-            currentListener?.Invoke(currentCharacter.Serialized);
-
-            UnloadAssets();
-
-            Visible = false;
+            SelectMenu.Instance.StartSession<string>("selectname", name => {
+                print(name);
+                CompleteSession();
+            }, 2);
         });
 
         EscapeMenu.ConnectLocalizations(new List<(object Element, string id)> {
@@ -657,7 +671,7 @@ public class CharacterEditor : UIMenuParent
             Addressables.Release(croppedTexturesPreloadHandle);
     }
 
-    public void StartSession(Action<Character.CharacterSerialized> evt, Character character)
+    public void StartSession(Action<Character> evt, Character character)
     {
         if (Visible) return;
 
@@ -685,9 +699,15 @@ public class CharacterEditor : UIMenuParent
         Visible = true;
     }
 
-    public void CreateEditSession(Action<Character.CharacterSerialized> evt, Character.CharacterSerialized serialized = null)
+    public void CreateEditSession(Action<Character.CharacterSerialized> serializedEvt, Character.CharacterSerialized serialized = null)
     {
         Character character = Character.CreateCharacter(serialized ?? defaultCharacter);
+
+        Action<Character> evt = character => {
+            serializedEvt?.Invoke(character.Serialized);
+
+            Destroy(character.gameObject);
+        };
 
         StartSession(evt, character);
     }

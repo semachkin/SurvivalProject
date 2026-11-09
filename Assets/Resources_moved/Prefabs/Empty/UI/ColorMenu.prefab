@@ -64,5 +64,5 @@ MonoBehaviour:
   globalConfig: {fileID: 0}
   document: {fileID: 0}
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  rootWidth: 160
-  rootHeight: 178
+  rootWidth: 173
+  rootHeight: 220

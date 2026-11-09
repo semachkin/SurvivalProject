@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/InterfaceStyles.uss?fileID=7433441132597879392&amp;guid=2e9d9069048fa2b409b3d6ac74241a03&amp;type=3#InterfaceStyles" />
+    <Style src="project://database/Assets/UI%20Toolkit/UnityStyles.uss?fileID=7433441132597879392&amp;guid=082e0d9368a09074ea47ef65f40a18cf&amp;type=3#UnityStyles" />
+    <ui:VisualElement class="interfacecolor" style="flex-grow: 1; left: 50%; position: absolute; width: 223px; top: 50%; transform-origin: center; translate: -50% -50%;">
+        <ui:Label tabindex="-1" text="title" parse-escape-sequences="true" display-tooltip-when-elided="true" name="title" class="gametext" style="min-height: 30px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row; align-items: stretch; align-self: center; padding-top: 10px; padding-bottom: 10px;">
+            <ui:TextField label="Text Field" name="textfield" max-length="20" class="emptytextfield" style="align-self: center; display: flex;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1;">
+            <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="done" class="gametext button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

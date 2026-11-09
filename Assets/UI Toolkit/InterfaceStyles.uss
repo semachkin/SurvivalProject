@@ -396,3 +396,42 @@
 .smalltoggle .unity-base-field__label {
     min-width: 0;
 }
+
+.emptytextfield .unity-base-field__label {
+    display: none;
+}
+
+.interfacecolor .unity-text-field {
+    font-size: 15px;
+}
+
+.interfacecolor .unity-text-field .unity-base-field__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 2px;
+    padding-right: 2px;
+    padding-bottom: 2px;
+    padding-left: 2px;
+}
+
+.interfacecolor .unity-text-field .unity-base-text-field__input {
+    padding-top: 2px;
+    padding-right: 2px;
+    padding-bottom: 2px;
+    padding-left: 2px;
+    background-color: rgba(55, 55, 55, 0.28);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.47);
+    border-right-color: rgba(255, 255, 255, 0.47);
+    border-top-color: rgba(255, 255, 255, 0.47);
+    border-bottom-color: rgba(255, 255, 255, 0.47);
+}
+
+.interfacecolor .unity-text-field .unity-text-element--inner-input-field-component {
+    color: rgb(255, 255, 255);
+}
